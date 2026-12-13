@@ -60,6 +60,10 @@ try {
   const admin = await newUser("t2@portal.calegion237.org");
   const clerk = await newUser("t3@portal.calegion237.org");
   ok("gate: bootstrap Super Admin provisioned", (await rows(`select 1 from public.portal_users where auth_user_id='${superId}' and is_super_admin`)).length === 1);
+  // Two members sharing one email each get their own account
+  await q("insert into public.members (member_id, name, email, status) values ('S1', 'Share One', 'same@example.org', 'Active'), ('S2', 'Share Two', 'same@example.org', 'Active')");
+  await mustWork("gate: first member on a shared email allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 's1@portal.calegion237.org')");
+  await mustWork("gate: second member on a shared email allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 's2@portal.calegion237.org')");
   ok("gate: member provisioned with roster link", (await rows(`select 1 from public.portal_users where auth_user_id='${member}' and member_id='T1'`)).length === 1);
   await q("insert into public.admin_added_users (username, display_name, reset_email) values ('helper', 'Helper', 'h@example.org')");
   await mustWork("gate: admin-added user allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 'helper@portal.calegion237.org')");
@@ -84,6 +88,9 @@ try {
     (await as("authenticated", member, "aal2", async () => (await q("select * from public.portal_users")).rows.length)) === 1);
   ok("member get_member refused", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select public.get_member('T1')")))).e);
   const acc = await as("authenticated", member, "aal2", async () => (await q("select public.my_access() a")).rows[0].a);
+  ok("ordinary member does not need an authenticator", acc.needs_mfa === false);
+  ok("portal admin needs an authenticator",
+    (await as("authenticated", admin, "aal1", async () => (await q("select public.my_access() a")).rows[0].a)).needs_mfa === true);
   ok("member my_access has no permissions", acc.active === true && acc.permissions.length === 0 && acc.roles.length === 0);
   ok("member cannot assign roles",
     !!(await as("authenticated", member, "aal2", () => savepoint(() => q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'portal_admin')", [member])))).e);

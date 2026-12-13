@@ -1,11 +1,13 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { clientIp, isLockedOut, LOCKOUT_MESSAGE, logEvent, resetActions } from "@/lib/portal/audit";
+import { sendMemberPasswordLink } from "@/lib/portal/member-reset";
 import { generateRecoveryCodes, hashRecoveryCode, normalizeRecoveryCode } from "@/lib/portal/recovery-codes";
 import { nextStep, type Access } from "@/lib/portal/session";
-import { loginAddress, normalizeUsername, passwordProblem } from "@/lib/portal/usernames";
+import { loginAddress, normalizeUsername, passwordProblem, SUPER_ADMIN_USERNAME } from "@/lib/portal/usernames";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -60,10 +62,12 @@ export async function requestReset(_: FormState, form: FormData): Promise<FormSt
   if (!username || (await isLockedOut(username, ip, resetActions))) return { message: SAME_REPLY };
   await logEvent({ action: "reset.requested", username, ip });
   // The link always goes to the address on file for that account; the visitor never chooses where it is sent.
-  // (Members whose email is on the roster get their own flow in the member sign-in card.)
-  if (username === "portaladmin") {
+  if (username === SUPER_ADMIN_USERNAME) {
     const supabase = await createClient();
     await supabase.auth.resetPasswordForEmail(loginAddress(username), { redirectTo: `${await origin()}/portal/auth/confirm` });
+  } else {
+    const base = await origin();
+    after(() => sendMemberPasswordLink(username, base, ip));
   }
   return { message: SAME_REPLY };
 }

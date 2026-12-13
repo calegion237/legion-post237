@@ -8,6 +8,7 @@ export type Access = {
   is_super_admin?: boolean;
   active: boolean;
   mfa?: boolean;
+  needs_mfa?: boolean;
   roles?: string[];
   permissions?: string[];
 };
@@ -19,8 +20,10 @@ export async function nextStep(): Promise<string | null> {
   if (!auth.user) return "/portal/sign-in";
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aal?.currentLevel === "aal2") return null;
-  if (aal?.nextLevel === "aal2") return "/portal/mfa";
-  return "/portal/mfa/setup";
+  if (aal?.nextLevel === "aal2") return "/portal/mfa"; // has an authenticator: always ask for it
+  const { data: access } = await supabase.rpc("my_access");
+  // Required for the Super Admin and any role that can read member data; ordinary members need only their password.
+  return (access as Access | null)?.needs_mfa ? "/portal/mfa/setup" : null;
 }
 
 /**
