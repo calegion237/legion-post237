@@ -8,7 +8,11 @@ import { NavLinks, type NavItem } from "./NavLinks";
 export default async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { access } = await requireAdminSession();
   const items: NavItem[] = [{ href: "/admin", label: "Home" }];
-  if (access.permissions?.includes("users.manage")) items.push({ href: "/admin/users", label: "Users and roles" });
+  const can = (p: string) => access.permissions?.includes(p);
+  if (can("members.read")) items[0] = { href: "/admin", label: "Dashboard" };
+  if (can("members.import")) items.push({ href: "/admin/roster", label: "Roster import" });
+  if (can("users.manage")) items.push({ href: "/admin/users", label: "Users and roles" });
+  if (can("audit.read")) items.push({ href: "/admin/audit", label: "Audit log" });
   const roles = access.is_super_admin ? ["Super Admin"] : (access.roles ?? []).map((r) => roleLabels[r] ?? r);
   return (
     <div className={styles.shell}>

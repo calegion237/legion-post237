@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { logEvent } from "@/lib/portal/audit";
-import { ensureAccount } from "@/lib/portal/member-reset";
+import { after } from "next/server";
+import { clientIp, logEvent } from "@/lib/portal/audit";
+import { ensureAccount, sendMemberPasswordLink } from "@/lib/portal/member-reset";
+import { origin } from "@/lib/portal/origin";
 import { assignableRoles } from "@/lib/portal/roles";
 import type { Access } from "@/lib/portal/session";
 import { loginAddress, normalizeUsername } from "@/lib/portal/usernames";
@@ -42,8 +44,11 @@ export async function addUser(_: ActionState, form: FormData): Promise<ActionSta
     const { error } = await g.supabase.from("user_roles").insert({ auth_user_id: row.auth_user_id, role_key: role });
     if (error && error.code !== "23505") return { error: DENIED };
   }
+  const base = await origin();
+  const ip = await clientIp();
+  after(() => sendMemberPasswordLink(username, base, ip)); // emails them their set-password link
   revalidatePath("/admin/users");
-  return { message: "Added. They set their password from the sign-in page, using Member ID and \"first time here\"." };
+  return { message: "Added. We are emailing them a link to set their password." };
 }
 
 export async function toggleRole(_: ActionState, form: FormData): Promise<ActionState> {

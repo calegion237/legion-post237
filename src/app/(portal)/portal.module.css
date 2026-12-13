@@ -76,7 +76,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-brass);
+  color: #8a5a14; /* darker brass: meets 4.5:1 for small text */
 }
 .field {
   display: flex;

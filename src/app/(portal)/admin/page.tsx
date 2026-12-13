@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireAdminSession } from "@/lib/portal/session";
 import styles from "./admin.module.css";
+import { Dashboard, type Summary } from "./Dashboard";
 
 export const metadata: Metadata = {
   title: "Portal home",
@@ -8,7 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminHome() {
-  const { access } = await requireAdminSession();
+  const { access, supabase } = await requireAdminSession();
+  if (access.permissions?.includes("members.read")) {
+    const { data } = await supabase.rpc("membership_summary");
+    if (data) return <Dashboard s={data as Summary} canImport={!!access.permissions.includes("members.import")} />;
+  }
   return (
     <>
       <p className={styles.eyebrow}>Signed in</p>

@@ -1,9 +1,9 @@
 "use server";
 
-import { headers } from "next/headers";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { clientIp, isLockedOut, LOCKOUT_MESSAGE, logEvent, resetActions } from "@/lib/portal/audit";
+import { origin } from "@/lib/portal/origin";
 import { sendMemberPasswordLink } from "@/lib/portal/member-reset";
 import { generateRecoveryCodes, hashRecoveryCode, normalizeRecoveryCode } from "@/lib/portal/recovery-codes";
 import { nextStep, type Access } from "@/lib/portal/session";
@@ -22,13 +22,6 @@ const text = (form: FormData, name: string) => String(form.get(name) ?? "");
 /** Only allow sending people back to these portal pages after a step-up. */
 function safeNext(raw: string): string {
   return ["/portal/set-password", "/admin"].includes(raw) ? raw : "/admin";
-}
-
-async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "calegion237.org";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
 }
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {

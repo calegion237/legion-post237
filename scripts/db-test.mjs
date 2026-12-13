@@ -113,6 +113,31 @@ try {
   ok("roster searches are audited",
     (await rows(`select 1 from public.audit_log where action='members.searched' and actor='${admin}'`)).length >= 1);
 
+  // Roster import and dashboard
+  const rowsJson = JSON.stringify([
+    { member_id: "T1", name: "Test Active", email: "t1@example.org", status: "Active", undeliverable: false },
+    { member_id: "T3", name: "Test Clerk", email: "t3@example.org", status: "Active", undeliverable: false },
+    { member_id: "N1", name: "New Person", email: "n1@example.org", status: "Active", undeliverable: false },
+  ]);
+  ok("member cannot preview an import", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select public.preview_roster_import($1::jsonb)", [rowsJson])))).e);
+  ok("portal admin cannot import (no import permission)", !!(await as("authenticated", admin, "aal2", () => savepoint(() => q("select public.preview_roster_import($1::jsonb)", [rowsJson])))).e);
+  ok("manage membership without MFA cannot import", !!(await as("authenticated", clerk, "aal1", () => savepoint(() => q("select public.preview_roster_import($1::jsonb)", [rowsJson])))).e);
+  ok("manage membership with MFA can preview",
+    (await as("authenticated", clerk, "aal2", async () => (await q("select public.preview_roster_import($1::jsonb) p", [rowsJson])).rows[0].p)).added.length === 1);
+  ok("an import that would archive most of the roster is refused unless forced",
+    !!(await as("authenticated", clerk, "aal2", () => savepoint(() => q("select public.apply_roster_import($1::jsonb, 'x.csv', false)", [rowsJson])))).e);
+  const applied = await as("authenticated", clerk, "aal2", async () => (await q("select public.apply_roster_import($1::jsonb, 'x.csv', true) r", [rowsJson])).rows[0].r);
+  ok("forced import adds, archives and logs", applied.added === 1 && applied.archived > 0);
+  ok("new member exists and absent members are archived, not deleted",
+    (await rows("select 1 from public.members where member_id='N1' and archived_at is null")).length === 1 &&
+    (await rows("select 1 from public.members where member_id='T2' and archived_at is not null")).length === 1);
+  ok("import is audited", (await rows(`select 1 from public.audit_log where action='roster.imported' and actor='${clerk}'`)).length === 1);
+  ok("member cannot read the dashboard", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select public.membership_summary()")))).e);
+  ok("manage membership reads the dashboard and it is logged",
+    !!(await as("authenticated", clerk, "aal2", async () => (await q("select public.membership_summary() s")).rows[0].s)).by_status &&
+    (await rows(`select 1 from public.audit_log where action='dashboard.viewed' and actor='${clerk}'`)).length === 1);
+  await q("update public.members set archived_at = null where member_id in ('T2', 'T3', 'T4', 'T5', 'S1', 'S2', '0009876')");
+
   // Roles that require MFA do nothing without MFA
   ok("portal admin without MFA sees nothing",
     (await as("authenticated", admin, "aal1", async () => (await q("select * from public.roles")).rows.length)) === 0);
