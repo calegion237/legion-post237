@@ -34,8 +34,7 @@ public website's content. The public website stays as it is: no sign-up form, no
   let them in. Members sharing one address each sign in with their own ID; whoever controls that inbox can set
   either password. That is accepted for now; the Adjutant can give each member their own address.
 - **No account guessing.** The screens answer the same way whether or not an ID exists or has an email. Sign-in
-  and reset requests are rate-limited, with lockout after repeated failures. Minimum password length is enforced;
-  checking against known leaked passwords is wanted if the Supabase plan supports it (to confirm).
+  and reset requests are rate-limited, with lockout after repeated failures. Minimum password length (12) is enforced.
 - Members without an email on the roster cannot set a password or sign in. They ask the Adjutant to add it.
 - Access is checked on every sign-in and on every data request, so a member who becomes Expired or Deceased,
   or is removed by an admin, loses access immediately, not at their next sign-in.
@@ -148,5 +147,5 @@ National storage rules known.
 3. ~~Retention~~ **Decided:** archived and deceased records are kept, flagged and hidden from normal views, and never
    deleted automatically. Only the Super Admin can purge them, as a deliberate, logged action.
 4. **Admin-added users:** may an admin add a non-roster person (a contractor or helper)? For how long?
-5. **Leaked-password check:** is it available on the Supabase plan the Post will use, and who pays for the plan?
+5. ~~Leaked-password check~~ **Dropped:** not required (Pro-only on Supabase; owner decision 2026-12-13).
 6. **Backups:** who at the Post may request a restore?

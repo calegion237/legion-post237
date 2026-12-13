@@ -72,8 +72,7 @@ Names only. Values are in `.env` locally.
   allow-list `https://calegion237.org/**` and `http://localhost:3000/**`; minimum password length 12; auth emails
   limit 30 per hour; TOTP enrollment and verification enabled; public sign-up left enabled (the database gate in
   #24 does the blocking).
-- **Plan: Free.** Leaked-password protection (HaveIBeenPwned) and configurable session timeout/inactivity limits
-  are Pro-only, so they are not set. Session limits will be enforced in our own code if needed (see requirements
-  open question 5).
+- **Plan: Free.** Leaked-password checking is not required (dropped by the owner). Configurable session
+  timeout/inactivity limits are Pro-only, so they are not set; session limits will be enforced in our own code if needed.
 - A temporary Supabase organization access token (`SUPABASE_ORGANIZATION_ACCESS_TOKEN`, local `.env` only) was used
   to change these settings. The project secret key cannot change project settings. Delete the token when finished.
