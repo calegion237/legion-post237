@@ -11,7 +11,7 @@ public website's content. The public website stays as it is: no sign-up form, no
 ## 2. Who signs in, and how
 
 ### 2.1 Bootstrap Super Admin
-- One account: `postadmin@calegion237.org`. Full permissions, including user administration.
+- One account: `portaladmin@calegion237.org`. Full permissions, including user administration.
 - It can never be deleted, disabled or demoted. The database enforces this, not just the screens.
 - Signs in with email and password. Authenticator-app verification (TOTP) is mandatory.
 - Created without a password; the owner sets it through a reset link so no one else ever sees it.
@@ -72,7 +72,7 @@ public website's content. The public website stays as it is: no sign-up form, no
 - Permissions are the building block; roles are named sets of permissions, so new roles need no redesign.
 - Roles belong to offices or duties, not people, and are reassigned when people change.
 - **Phase 1 roles:**
-  - **Super Admin:** the bootstrap `postadmin@` account. Everything, including users and roles. Cannot be removed.
+  - **Super Admin:** the bootstrap `portaladmin@` account. Everything, including users and roles. Cannot be removed.
   - **Portal Admin:** assignable. Can view member information. Whether it can also manage users and roles is to
     be confirmed (section 8).
   - **Manage Membership:** assignable. Can view member information and run roster imports (the Adjutant's job).
@@ -130,7 +130,7 @@ Old cards: #16 becomes phases 1, 3 and 4; #17 (contact form) is deferred; #18-#2
 
 ## 7. Setup to do before Phase 1
 
-- Cloudflare Email Routing: create `postadmin@calegion237.org` forwarding to `calegion237@gmail.com`.
+- Cloudflare Email Routing: create `portaladmin@calegion237.org` forwarding to `calegion237@gmail.com`.
 - Supabase: custom SMTP via Resend; session and rate-limit settings; confirm the project is Post-owned.
 - Supabase dashboard: review the sign-up setting once the sign-in gate is in place.
 
