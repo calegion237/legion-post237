@@ -1,0 +1,165 @@
+// Tests the portal database rules (card #24) against the live project. Everything runs in one transaction that is
+// rolled back, so no data is left behind. Usage: node --env-file=.env scripts/db-test.mjs
+import { connect } from "./db.mjs";
+
+const db = await connect();
+let passed = 0;
+const failures = [];
+const q = (sql, params) => db.query(sql, params);
+const ok = (name, cond) => (cond ? passed++ : failures.push(name));
+
+async function savepoint(fn) {
+  await q("savepoint t");
+  try {
+    const r = await fn();
+    await q("release savepoint t");
+    return { r };
+  } catch (e) {
+    await q("rollback to savepoint t");
+    return { e };
+  }
+}
+const mustFail = async (name, sql, params) => ok(name, !!(await savepoint(() => q(sql, params))).e);
+const mustWork = async (name, sql, params) => {
+  const { e } = await savepoint(() => q(sql, params));
+  ok(name + (e ? ` (${e.message})` : ""), !e);
+};
+// Run sql as the API role "authenticated" (or anon) with the given user id and session assurance level.
+async function as(role, uid, aal, fn) {
+  await q(`set local role ${role}`);
+  await q("select set_config('request.jwt.claims', $1, true)", [JSON.stringify(uid ? { sub: uid, role, aal } : { role })]);
+  try {
+    return await fn();
+  } finally {
+    await q("reset role");
+  }
+}
+const rows = async (sql) => (await q(sql)).rows;
+
+await q("begin");
+try {
+  // Roster fixtures
+  await q(`insert into public.members (member_id, name, email, status) values
+    ('T1', 'Test Active', 't1@example.org', 'Active'),
+    ('T2', 'Test Admin', 't2@example.org', 'Active'),
+    ('T3', 'Test Clerk', 't3@example.org', 'Active'),
+    ('T4', 'Test Expired', 't4@example.org', 'Expired'),
+    ('T5', 'Test No Email', null, 'Active')`);
+  const newUser = async (email) =>
+    (await q("insert into auth.users (id, email) values (gen_random_uuid(), $1) returning id", [email])).rows[0].id;
+
+  // Sign-in gate
+  await mustFail("gate: stranger email refused", "insert into auth.users (id, email) values (gen_random_uuid(), 'x@example.com')");
+  await mustFail("gate: unknown member id refused", "insert into auth.users (id, email) values (gen_random_uuid(), '999@portal.calegion237.org')");
+  await mustFail("gate: expired member refused", "insert into auth.users (id, email) values (gen_random_uuid(), 't4@portal.calegion237.org')");
+  await mustFail("gate: active member without roster email refused", "insert into auth.users (id, email) values (gen_random_uuid(), 't5@portal.calegion237.org')");
+  const superId = await newUser("portaladmin@calegion237.org");
+  const member = await newUser("t1@portal.calegion237.org");
+  const admin = await newUser("t2@portal.calegion237.org");
+  const clerk = await newUser("t3@portal.calegion237.org");
+  ok("gate: bootstrap Super Admin provisioned", (await rows(`select 1 from public.portal_users where auth_user_id='${superId}' and is_super_admin`)).length === 1);
+  ok("gate: member provisioned with roster link", (await rows(`select 1 from public.portal_users where auth_user_id='${member}' and member_id='T1'`)).length === 1);
+  await q("insert into public.admin_added_users (username, display_name, reset_email) values ('helper', 'Helper', 'h@example.org')");
+  await mustWork("gate: admin-added user allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 'helper@portal.calegion237.org')");
+  await q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'portal_admin'), ($2, 'manage_membership')", [admin, clerk]);
+
+  // Signed-out visitors
+  for (const t of ["members", "portal_users", "roles", "user_roles", "audit_log", "permissions", "import_runs", "admin_added_users"]) {
+    const e = (await as("anon", null, null, () => savepoint(() => q(`select * from public.${t}`)))).e;
+    ok(`anon cannot read ${t}`, !!e);
+  }
+  ok("anon cannot call get_member", !!(await as("anon", null, null, () => savepoint(() => q("select public.get_member('T1')")))).e);
+
+  // Ordinary member
+  for (const t of ["members"]) {
+    ok(`member cannot read ${t} (no grant)`, !!(await as("authenticated", member, "aal1", () => savepoint(() => q(`select * from public.${t}`)))).e);
+  }
+  for (const t of ["roles", "role_permissions", "permissions", "user_roles", "audit_log", "import_runs", "admin_added_users"]) {
+    const n = await as("authenticated", member, "aal2", async () => (await q(`select * from public.${t}`)).rows.length);
+    ok(`member sees no rows in ${t} (even with MFA)`, n === 0);
+  }
+  ok("member sees only their own portal_users row",
+    (await as("authenticated", member, "aal2", async () => (await q("select * from public.portal_users")).rows.length)) === 1);
+  ok("member get_member refused", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select public.get_member('T1')")))).e);
+  const acc = await as("authenticated", member, "aal2", async () => (await q("select public.my_access() a")).rows[0].a);
+  ok("member my_access has no permissions", acc.active === true && acc.permissions.length === 0 && acc.roles.length === 0);
+  ok("member cannot assign roles",
+    !!(await as("authenticated", member, "aal2", () => savepoint(() => q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'portal_admin')", [member])))).e);
+
+  // Roles that require MFA do nothing without MFA
+  ok("portal admin without MFA sees nothing",
+    (await as("authenticated", admin, "aal1", async () => (await q("select * from public.roles")).rows.length)) === 0);
+  ok("portal admin without MFA cannot get_member",
+    !!(await as("authenticated", admin, "aal1", () => savepoint(() => q("select public.get_member('T1')")))).e);
+  ok("portal admin with MFA reads roles",
+    (await as("authenticated", admin, "aal2", async () => (await q("select * from public.roles")).rows.length)) === 2);
+  const got = await as("authenticated", admin, "aal2", async () => (await q("select * from public.get_member('T1')")).rows[0]);
+  ok("portal admin with MFA gets the member record", got && got.name === "Test Active");
+  ok("member view is in the audit log",
+    (await rows(`select 1 from public.audit_log where action='member.viewed' and actor='${admin}' and target_id='T1'`)).length === 1);
+
+  // Manage Membership: can read members, cannot manage users
+  ok("manage membership with MFA gets a member",
+    !!(await as("authenticated", clerk, "aal2", async () => (await q("select * from public.get_member('T1')")).rows[0])));
+  ok("manage membership cannot read users table beyond self",
+    (await as("authenticated", clerk, "aal2", async () => (await q("select * from public.portal_users")).rows.length)) === 1);
+  ok("manage membership cannot assign roles",
+    !!(await as("authenticated", clerk, "aal2", () => savepoint(() => q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'portal_admin')", [member])))).e);
+
+  // Role changes are logged
+  await as("authenticated", admin, "aal2", () => q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'manage_membership')", [member]));
+  ok("role assignment is audited",
+    (await rows(`select 1 from public.audit_log where action='role.assigned' and actor='${admin}' and target_id='${member}'`)).length === 1);
+  await as("authenticated", admin, "aal2", () => q("delete from public.user_roles where auth_user_id=$1 and role_key='manage_membership'", [member]));
+  ok("role removal is audited",
+    (await rows(`select 1 from public.audit_log where action='role.removed' and target_id='${member}'`)).length === 1);
+  ok("portal admin cannot assign a non-assignable role",
+    !!(await as("authenticated", admin, "aal2", () => savepoint(() => q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'super_admin')", [member])))).e);
+
+  // Super Admin protection, as Portal Admin (with MFA) and as the database owner
+  const asAdmin = (sql) => as("authenticated", admin, "aal2", () => savepoint(() => q(sql, [superId])));
+  const stillSuper = async () => (await rows(`select 1 from public.portal_users where auth_user_id='${superId}' and is_super_admin and disabled_at is null`)).length === 1;
+  await asAdmin("update public.portal_users set disabled_at = now() where auth_user_id = $1");
+  ok("portal admin cannot disable the Super Admin", await stillSuper());
+  await asAdmin("delete from public.portal_users where auth_user_id = $1");
+  ok("portal admin cannot delete the Super Admin row", await stillSuper());
+  ok("portal admin cannot give the Super Admin a role",
+    !!(await asAdmin("insert into public.user_roles (auth_user_id, role_key) values ($1, 'portal_admin')")).e);
+  await mustFail("owner cannot disable the Super Admin", "update public.portal_users set disabled_at = now() where auth_user_id = $1", [superId]);
+  await mustFail("owner cannot demote the Super Admin", "update public.portal_users set is_super_admin = false where auth_user_id = $1", [superId]);
+  await mustFail("owner cannot rename the Super Admin", "update public.portal_users set username = 'x' where auth_user_id = $1", [superId]);
+  await mustFail("owner cannot delete the Super Admin row", "delete from public.portal_users where auth_user_id = $1", [superId]);
+  await mustFail("owner cannot delete the Super Admin auth user", "delete from auth.users where id = $1", [superId]);
+  await mustFail("owner cannot ban the Super Admin", "update auth.users set banned_until = now() + interval '1 day' where id = $1", [superId]);
+  await mustFail("owner cannot change the Super Admin email", "update auth.users set email = 'other@example.org' where id = $1", [superId]);
+  await mustFail("nobody else can become Super Admin", "update public.portal_users set is_super_admin = true where auth_user_id = $1", [member]);
+  await mustWork("normal sign-in bookkeeping on the Super Admin still works", "update auth.users set last_sign_in_at = now() where id = $1", [superId]);
+
+  // Super Admin needs MFA too
+  ok("Super Admin without MFA has no permissions",
+    (await as("authenticated", superId, "aal1", async () => (await q("select public.my_access() a")).rows[0].a)).permissions.length === 0);
+  ok("Super Admin with MFA has every permission",
+    (await as("authenticated", superId, "aal2", async () => (await q("select public.my_access() a")).rows[0].a)).permissions.length === 5);
+
+  // Losing Active status ends access immediately
+  await q("update public.members set status = 'Expired' where member_id = 'T2'");
+  const gone = await as("authenticated", admin, "aal2", async () => (await q("select public.my_access() a")).rows[0].a);
+  ok("expired member loses all permissions at once", gone.active === false && gone.permissions.length === 0);
+  ok("expired member cannot get_member",
+    !!(await as("authenticated", admin, "aal2", () => savepoint(() => q("select public.get_member('T1')")))).e);
+  await q("update public.members set status = 'Active' where member_id = 'T2'");
+  await q("update public.members set archived_at = now() where member_id = 'T2'");
+  ok("archived member loses access",
+    (await as("authenticated", admin, "aal2", async () => (await q("select public.my_access() a")).rows[0].a)).active === false);
+
+  // Audit log cannot be altered
+  await mustFail("audit log cannot be updated, even by the owner", "update public.audit_log set action = 'x'");
+  await mustFail("audit log cannot be deleted, even by the owner", "delete from public.audit_log");
+  await mustFail("audit log cannot be truncated", "truncate public.audit_log");
+} finally {
+  await q("rollback");
+  await db.end();
+}
+console.log(`${passed} passed, ${failures.length} failed`);
+for (const f of failures) console.log("FAIL:", f);
+process.exit(failures.length ? 1 : 0);

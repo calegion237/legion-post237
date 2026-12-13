@@ -76,3 +76,9 @@ Names only. Values are in `.env` locally.
   timeout/inactivity limits are Pro-only, so they are not set; session limits will be enforced in our own code if needed.
 - A temporary Supabase organization access token (`SUPABASE_ORGANIZATION_ACCESS_TOKEN`, local `.env` only) was used
   to change these settings. The project secret key cannot change project settings. Delete the token when finished.
+
+## Database (Supabase) migrations
+
+- Migrations live in `supabase/migrations/` and apply with `npm run db:migrate` (uses `SUPABASE_PROJECT_ID` and
+  `SUPABASE_ADMIN_PASSWORD` from `.env`, via the pooler). `npm run db:test` checks the portal's access rules in a
+  transaction that is rolled back, so it leaves no data. Run both against the live project only on purpose.
