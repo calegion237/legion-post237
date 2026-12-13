@@ -11,6 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Post 237 website: working rules
 
 - **Board:** GitHub Project #10 (https://github.com/users/cyaxsoftware/projects/10), issues in `cyaxsoftware/post237`. Work only the card in **In progress**; move a card there before starting. Work found along the way becomes its own card (Purpose / Description / Success criteria). Commit per card with `Refs #n`.
+- **Branches:** work and push on `develop`. Merge to `main` (which deploys the live site) only when the owner has confirmed the work on develop.
 - **Scope:** finish a card to its success criteria and stop. Suggest extras as cards.
 - **Checks:** `npm run check` (lint, typecheck, unit tests) before committing. Do not run browser/e2e suites without asking the owner.
 - **UI:** the owner reviews UI locally (`npm run dev`) before anything is pushed or a PR is opened.
