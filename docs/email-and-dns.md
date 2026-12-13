@@ -70,7 +70,7 @@ Names only. Values are in `.env` locally.
   password-reset email to `portaladmin@` was delivered via Resend.
 - **Supabase settings** (set through the Management API, 2026-12-13): `site_url` `https://calegion237.org`; redirect
   allow-list `https://calegion237.org/**` and `http://localhost:3000/**`; minimum password length 12; auth emails
-  limit 30 per hour; TOTP enrollment and verification enabled; public sign-up left enabled (the database gate in
+  limit 30 per hour; TOTP enrollment and verification enabled; public sign-up now DISABLED (2026-12-13; the admin API still creates accounts, and the database gate in
   #24 does the blocking).
 - **Plan: Free.** Leaked-password checking is not required (dropped by the owner). Configurable session
   timeout/inactivity limits are Pro-only, so they are not set; session limits will be enforced in our own code if needed.
