@@ -18,7 +18,7 @@ describe("sitemap", () => {
 
   it("only lists pages that exist", () => {
     const pages = import.meta.glob("./**/page.tsx");
-    const routes = Object.keys(pages).map((f) => f.replace(/^\./, "").replace(/\/page\.tsx$/, "") || "/");
+    const routes = Object.keys(pages).map((f) => f.replace(/^\./, "").replace(/\/\([^/]+\)/g, "").replace(/\/page\.tsx$/, "") || "/");
     for (const path of staticPaths) expect(routes).toContain(path);
   });
 });

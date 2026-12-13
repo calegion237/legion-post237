@@ -1,0 +1,215 @@
+.frame {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+  background: var(--color-paper);
+}
+.banner {
+  background: var(--color-navy);
+  color: var(--color-light-text);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.rule {
+  display: block;
+  width: 64px;
+  border-top: 3px solid var(--color-brass);
+}
+.bannerText {
+  text-align: center;
+}
+.bannerTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.bannerSub {
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 24px;
+}
+.column {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.wide {
+  max-width: 720px;
+}
+.card {
+  background: #fff;
+  border: 1px solid rgba(16, 27, 41, 0.2);
+  border-top: 4px solid var(--color-brass);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.card h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+.lede {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+}
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-weight: 600;
+}
+.field input {
+  height: 52px;
+  padding: 0 14px;
+  font: inherit;
+  border: 2px solid var(--color-muted);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--color-ink);
+}
+.code {
+  letter-spacing: 0.3em;
+  font-size: 1.4rem;
+}
+.hint {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+.button {
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-navy);
+  color: var(--color-light-text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 14px 20px;
+  border-radius: 6px;
+  border: 2px solid var(--color-navy);
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.plain {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-link);
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.05rem;
+  border-top: 1px solid rgba(16, 27, 41, 0.2);
+  padding-top: 16px;
+}
+.note {
+  background: #f5ead8;
+  border-radius: 8px;
+  padding: 20px 24px;
+  font-size: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.noteTitle {
+  font-weight: 700;
+}
+.error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #fbe9e7;
+  border: 1px solid #b3261e;
+  color: #7a1a14;
+  font-weight: 600;
+}
+.success {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #e8f1ea;
+  border: 1px solid #2e6b3e;
+  color: #1d4a2a;
+  font-weight: 600;
+}
+.qr {
+  align-self: center;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(16, 27, 41, 0.2);
+  border-radius: 6px;
+  padding: 8px;
+  background: #fff;
+}
+.secret {
+  font-family: ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  background: #f5ead8;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.codes {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  background: #f5ead8;
+  border-radius: 6px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.1rem;
+}
+.footer {
+  padding: 20px 32px;
+  border-top: 1px solid rgba(16, 27, 41, 0.2);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+.who {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}

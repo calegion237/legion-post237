@@ -53,7 +53,9 @@ try {
   await mustFail("gate: unknown member id refused", "insert into auth.users (id, email) values (gen_random_uuid(), '999@portal.calegion237.org')");
   await mustFail("gate: expired member refused", "insert into auth.users (id, email) values (gen_random_uuid(), 't4@portal.calegion237.org')");
   await mustFail("gate: active member without roster email refused", "insert into auth.users (id, email) values (gen_random_uuid(), 't5@portal.calegion237.org')");
-  const superId = await newUser("portaladmin@calegion237.org");
+  // The live project already has the real Super Admin; reuse it (nothing here changes it), else create one.
+  const existing = (await q("select id from auth.users where email = 'portaladmin@calegion237.org'")).rows[0];
+  const superId = existing ? existing.id : await newUser("portaladmin@calegion237.org");
   const member = await newUser("t1@portal.calegion237.org");
   const admin = await newUser("t2@portal.calegion237.org");
   const clerk = await newUser("t3@portal.calegion237.org");
@@ -85,6 +87,9 @@ try {
   ok("member my_access has no permissions", acc.active === true && acc.permissions.length === 0 && acc.roles.length === 0);
   ok("member cannot assign roles",
     !!(await as("authenticated", member, "aal2", () => savepoint(() => q("insert into public.user_roles (auth_user_id, role_key) values ($1, 'portal_admin')", [member])))).e);
+
+  ok("recovery codes are not readable by members or admins",
+    !!(await as("authenticated", admin, "aal2", () => savepoint(() => q("select * from public.recovery_codes")))).e);
 
   // Roles that require MFA do nothing without MFA
   ok("portal admin without MFA sees nothing",

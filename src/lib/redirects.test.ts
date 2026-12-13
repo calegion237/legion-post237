@@ -21,11 +21,11 @@ const dynamicSlugs: Record<string, string[]> = {
 /** True when an App Router page exists for a path, static or via a [slug] route backed by content. */
 function routeExists(path: string): boolean {
   const parts = path.split("/").filter(Boolean);
-  if (existsSync(join("src", "app", ...parts, "page.tsx"))) return true;
+  if (existsSync(join("src", "app", "(site)", ...parts, "page.tsx"))) return true;
   const [section, slug] = parts;
   return (
     parts.length === 2 &&
-    existsSync(join("src", "app", section, "[slug]", "page.tsx")) &&
+    existsSync(join("src", "app", "(site)", section, "[slug]", "page.tsx")) &&
     (dynamicSlugs[section] ?? []).includes(slug)
   );
 }
