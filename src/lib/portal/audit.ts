@@ -13,7 +13,7 @@ export async function clientIp(): Promise<string> {
   return h.get("cf-connecting-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 }
 
-type Event = { action: string; username?: string | null; actor?: string | null; ip?: string; details?: object };
+type Event = { action: string; targetType?: string; targetId?: string; username?: string | null; actor?: string | null; ip?: string; details?: object };
 
 /** Writes to the audit log with the server key. Never put passwords, codes or tokens in `details`. */
 export async function logEvent(e: Event) {
@@ -24,8 +24,8 @@ export async function logEvent(e: Event) {
       action: e.action,
       actor: e.actor ?? null,
       actor_username: e.username ?? null,
-      target_type: "login",
-      target_id: e.username ?? "invalid",
+      target_type: e.targetType ?? "login",
+      target_id: e.targetId ?? e.username ?? "invalid",
       details: { ip, ...e.details },
     });
   if (error) console.error("audit log write failed", error.code);

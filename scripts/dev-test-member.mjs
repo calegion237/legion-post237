@@ -1,11 +1,11 @@
 // Puts ONE real roster member into the database so the member sign-in flow can be tried before the roster import
-// exists (card #26). Usage: node --env-file=.env scripts/dev-test-member.mjs add <memberId> | remove <memberId>
+// exists (card #26). Usage: node --env-file=.env scripts/dev-test-member.mjs add <memberId> | drop-account <memberId> | remove <memberId>
 // Reads only that member's id, name, email and status from .local_notes/RosterData..csv. Prints no personal data.
 import fs from "node:fs";
 import { connect } from "./db.mjs";
 
 const [cmd, id] = process.argv.slice(2);
-if (!["add", "remove"].includes(cmd) || !id) throw new Error("usage: add|remove <memberId>");
+if (!["add", "remove", "drop-account"].includes(cmd) || !id) throw new Error("usage: add|remove <memberId>");
 
 function parseCsv(text) {
   const rows = [];
@@ -35,6 +35,9 @@ try {
       [id, r[1].trim(), email, r[12].trim()],
     );
     console.log("added; email on file:", !!email, "status:", r[12].trim());
+  } else if (cmd === "drop-account") {
+    await db.query("delete from auth.users where email = $1", [`${id.replace(/^0+(?=[0-9])/, "")}@portal.calegion237.org`]);
+    console.log("account removed; roster row kept");
   } else {
     await db.query("delete from auth.users where email = $1", [`${id.replace(/^0+(?=[0-9])/, "")}@portal.calegion237.org`]);
     await db.query("delete from public.members where member_id = $1", [id]);

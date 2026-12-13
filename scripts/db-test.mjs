@@ -101,6 +101,18 @@ try {
   ok("recovery codes are not readable by members or admins",
     !!(await as("authenticated", admin, "aal2", () => savepoint(() => q("select * from public.recovery_codes")))).e);
 
+  // User administration functions
+  ok("member cannot list portal users", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select * from public.list_portal_users()")))).e);
+  ok("member cannot search the roster", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select * from public.find_members('Test')")))).e);
+  ok("manage membership cannot list portal users", !!(await as("authenticated", clerk, "aal2", () => savepoint(() => q("select * from public.list_portal_users()")))).e);
+  ok("portal admin without MFA cannot list portal users", !!(await as("authenticated", admin, "aal1", () => savepoint(() => q("select * from public.list_portal_users()")))).e);
+  ok("portal admin with MFA lists portal users incl. the Super Admin",
+    (await as("authenticated", admin, "aal2", async () => (await q("select * from public.list_portal_users()")).rows)).some((r) => r.is_super_admin));
+  ok("portal admin finds a roster member by name",
+    (await as("authenticated", admin, "aal2", async () => (await q("select * from public.find_members('Test Active')")).rows)).some((r) => r.member_id === "T1"));
+  ok("roster searches are audited",
+    (await rows(`select 1 from public.audit_log where action='members.searched' and actor='${admin}'`)).length >= 1);
+
   // Roles that require MFA do nothing without MFA
   ok("portal admin without MFA sees nothing",
     (await as("authenticated", admin, "aal1", async () => (await q("select * from public.roles")).rows.length)) === 0);
