@@ -17,12 +17,12 @@ export const site: z.input<typeof Site> = {
   cityRentalUrl:
     "https://www.cityofpleasantonca.gov/your-community/recreation/facility-picnic-rentals/#event-venues",
   social: [
-    { network: "Facebook", url: "https://www.facebook.com/legionpost237", handle: "@legionpost237" },
-    { network: "Instagram", url: "https://www.instagram.com/legionpost237", handle: "@legionpost237" },
-    { network: "X", url: "https://x.com/legionpost237", handle: "@legionpost237" },
+    { network: "Facebook", url: "https://www.facebook.com/calegion237", handle: "@calegion237" },
+    { network: "Instagram", url: "https://www.instagram.com/calegion237", handle: "@calegion237" },
+    { network: "LinkedIn", url: "https://www.linkedin.com/company/calegion237", handle: "calegion237" },
   ],
   verify: [
     "Entrance wording: the current site says 'Enter from Bernal St.'; confirm the street name and which door visitors use.",
-    "Confirm who owns and monitors the Facebook, Instagram and X accounts.",
+    "Confirm who owns and monitors the Facebook, Instagram and LinkedIn accounts.",
   ],
 };
