@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "post237",
+  "name": "legion-post237",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -12,7 +12,7 @@
     {
       // Self-reference binding; the service name must match the worker name.
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "post237"
+      "service": "legion-post237"
     }
   ]
 }
