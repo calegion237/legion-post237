@@ -5,6 +5,7 @@ import { requireAdminSession } from "@/lib/portal/session";
 import styles from "../admin.module.css";
 import { ActionForm } from "./ActionForm";
 import { AddForm } from "./AddForm";
+import { SearchForm } from "./SearchForm";
 import { setDisabled, toggleRole } from "./actions";
 
 export const metadata: Metadata = {
@@ -50,15 +51,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
 
       <section className={styles.panel} aria-labelledby="add-h">
         <h2 id="add-h">Add a user</h2>
-        <form method="get" className={styles.searchRow}>
-          <div className={styles.field}>
-            <label htmlFor="q">Search the roster by name or Member ID</label>
-            <input id="q" name="q" type="search" defaultValue={q} autoComplete="off" />
-          </div>
-          <button type="submit" className={styles.button}>
-            Search
-          </button>
-        </form>
+        <SearchForm initial={q} />
         {q.trim().length >= 2 && results.length === 0 ? <p className={styles.note}>No roster member matches that.</p> : null}
         {results.length > 0 ? (
           <div className={styles.tableWrap}>
