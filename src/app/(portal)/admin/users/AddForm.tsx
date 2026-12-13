@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { assignableRoles } from "@/lib/portal/roles";
+import { Spinner } from "../../Spinner";
 import styles from "../admin.module.css";
 import { addUser } from "./actions";
 
@@ -24,7 +25,14 @@ export function AddForm({ memberId }: { memberId: string }) {
         </select>
       </div>
       <button type="submit" className={styles.button} disabled={pending}>
-        {pending ? "Adding..." : "Add"}
+        {pending ? (
+          <>
+            <Spinner />
+            Adding...
+          </>
+        ) : (
+          "Add"
+        )}
       </button>
       {state?.error ? (
         <div role="alert" className={styles.error}>

@@ -4,6 +4,7 @@ import { useActionState, useTransition } from "react";
 import { A } from "@/components/A";
 import { finishEnroll, startEnroll, type EnrollState } from "../../actions";
 import { Notice, Submit } from "../../../FormBits";
+import { Spinner } from "../../../Spinner";
 import styles from "../../../portal.module.css";
 
 export function SetupFlow() {
@@ -49,7 +50,14 @@ export function SetupFlow() {
         </div>
         {state?.error ? <Notice state={state} /> : null}
         <button type="button" className={styles.button} disabled={pending} onClick={() => start(() => action(new FormData()))}>
-          {pending ? "Preparing..." : "Begin setup"}
+          {pending ? (
+            <>
+              <Spinner />
+              Preparing...
+            </>
+          ) : (
+            "Begin setup"
+          )}
         </button>
       </div>
     );

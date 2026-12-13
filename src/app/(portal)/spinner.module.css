@@ -1,0 +1,37 @@
+.spinner {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border: 0.18em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.2em;
+  margin-right: 0.5em;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.6;
+  }
+}
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 48px 0;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+.loading .spinner {
+  margin-right: 0;
+  width: 1.6em;
+  height: 1.6em;
+}

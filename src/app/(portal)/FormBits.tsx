@@ -1,13 +1,21 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
+import { Spinner } from "./Spinner";
 import styles from "./portal.module.css";
 
 export function Submit({ children, busy = "Working..." }: { children: React.ReactNode; busy?: string }) {
   const { pending } = useFormStatus();
   return (
     <button type="submit" className={styles.button} disabled={pending}>
-      {pending ? busy : children}
+      {pending ? (
+        <>
+          <Spinner />
+          {busy}
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

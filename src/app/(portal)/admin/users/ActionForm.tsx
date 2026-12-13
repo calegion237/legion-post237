@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { Spinner } from "../../Spinner";
 import styles from "../admin.module.css";
 import type { ActionState } from "./actions";
 
@@ -25,7 +26,14 @@ export function ActionForm({
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       <button type="submit" className={`${styles.link} ${danger ? styles.danger : ""}`} disabled={pending}>
-        {pending ? busy : label}
+        {pending ? (
+          <>
+            <Spinner />
+            {busy}
+          </>
+        ) : (
+          label
+        )}
       </button>
       {state?.error ? (
         <div role="alert" className={styles.error}>
