@@ -31,3 +31,12 @@
   margin-top: var(--space-3);
   font-size: 1.1875rem;
 }
+
+/* Centered variant, used by the 404 page. */
+.center {
+  text-align: center;
+}
+.center .rule,
+.center .intro {
+  margin-inline: auto;
+}
