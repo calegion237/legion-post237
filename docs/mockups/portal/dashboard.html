@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership dashboard · Post 237 portal mockup</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF3E8}
+a{color:#123D78}a:hover{color:#071F32}
+</style>
+
+
+</head>
+<body>
+
+<div style="width:100%;min-height:1120px;box-sizing:border-box;background:#FAF3E8;display:flex;flex-wrap:wrap;font-family:'Source Sans 3',system-ui,sans-serif;color:#101B29;font-size:17px;line-height:1.5">
+
+  <!-- Sidebar -->
+  <nav aria-label="Portal" style="flex:0 0 256px;background:#071F32;color:#FFF9ED;padding:24px 0;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+    <div style="padding:0 24px 20px;border-bottom:1px solid rgba(255,249,237,0.2);margin-bottom:12px">
+      <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:19px;font-weight:700;line-height:1.25">American Legion<br>Post 237</div>
+      <div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#E9AE40;font-weight:600;margin-top:6px">Member Portal</div>
+    </div>
+    <a href="dashboard.html" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid #E9AE40;background:rgba(255,249,237,0.1);font-weight:700">Dashboard</a>
+    <a href="#" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Members</a>
+    <a href="roster-import.html" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Roster import</a>
+    <a href="users.html" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Users and roles</a>
+    <a href="#" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Audit log</a>
+    <div style="margin-top:auto;padding:16px 24px 0;border-top:1px solid rgba(255,249,237,0.2);font-size:15px;color:#FFF9ED">
+      <div style="font-weight:700">Alex Sample</div>
+      <div>Manage Membership</div>
+      <div style="margin-top:8px"><a href="sign-in.html" style="color:#E9AE40">Sign out</a></div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main style="flex:999 1 560px;min-width:0;padding:32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+      <div>
+        <p style="margin:0 0 4px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4F5A62">Membership</p>
+        <h1 style="margin:0;font-family:'Libre Baskerville',Georgia,serif;font-size:34px">Membership dashboard</h1>
+        <span style="display:block;width:64px;margin-top:10px;border-top:3px solid #A76B19"></span>
+      </div>
+      <div style="font-size:15px;color:#4F5A62;text-align:right">Roster imported Dec 13, 2026 by Alex Sample<br><span style="background:#DCEBDD;color:#14391B;padding:2px 10px;border-radius:99px;font-weight:600">MFA verified</span></div>
+    </div>
+
+    <!-- KPI tiles -->
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #A76B19;border-radius:8px;padding:16px 20px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Active members</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:40px;font-weight:700;line-height:1.2">177</div>
+          <div style="font-size:15px;color:#4F5A62">can sign in if an email is on file</div>
+        </div>
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #A76B19;border-radius:8px;padding:16px 20px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Expired</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:40px;font-weight:700;line-height:1.2">22</div>
+          <div style="font-size:15px;color:#4F5A62">paid through 2025</div>
+        </div>
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #A76B19;border-radius:8px;padding:16px 20px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Deceased</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:40px;font-weight:700;line-height:1.2">5</div>
+          <div style="font-size:15px;color:#4F5A62">kept on record, hidden by default</div>
+        </div>
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #A76B19;border-radius:8px;padding:16px 20px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Total on roster</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:40px;font-weight:700;line-height:1.2">204</div>
+          <div style="font-size:15px;color:#4F5A62">from National export</div>
+        </div>
+      
+    </div>
+
+    <!-- Needs attention -->
+    <section aria-labelledby="attn" style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px">
+      <h2 id="attn" style="margin:0 0 4px;font-size:21px;font-family:'Libre Baskerville',Georgia,serif">Needs attention</h2>
+      <p style="margin:0 0 12px;color:#4F5A62;font-size:16px">Fix these on the roster so members can sign in and receive mail.</p>
+      <div style="display:flex;flex-direction:column">
+        
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid rgba(16,27,41,0.15)">
+            <div><span style="font-weight:700">45</span> &nbsp;Active members have no email, so they cannot set a password</div>
+            <a href="#" style="white-space:nowrap">Review list</a>
+          </div>
+        
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid rgba(16,27,41,0.15)">
+            <div><span style="font-weight:700">56</span> &nbsp;Active members pay through 2026, due soon</div>
+            <a href="#" style="white-space:nowrap">Review list</a>
+          </div>
+        
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid rgba(16,27,41,0.15)">
+            <div><span style="font-weight:700">3</span> &nbsp;records marked undeliverable by mail</div>
+            <a href="#" style="white-space:nowrap">Review list</a>
+          </div>
+        
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid rgba(16,27,41,0.15)">
+            <div><span style="font-weight:700">1</span> &nbsp;email address is shared by more than one member</div>
+            <a href="#" style="white-space:nowrap">Review list</a>
+          </div>
+        
+      </div>
+    </section>
+
+    <!-- Breakdowns -->
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <section aria-labelledby="t1" style="flex:1 1 280px;background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px;box-sizing:border-box">
+        <h2 id="t1" style="margin:0 0 12px;font-size:19px;font-family:'Libre Baskerville',Georgia,serif">Members by branch</h2>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">Army</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#071F32;height:18px;border-radius:4px;width:100%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">80</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">Navy</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#071F32;height:18px;border-radius:4px;width:66%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">53</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">Air Force</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#071F32;height:18px;border-radius:4px;width:50%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">40</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">Marines</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#071F32;height:18px;border-radius:4px;width:24%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">19</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">Coast Guard</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#071F32;height:18px;border-radius:4px;width:8%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">6</div>
+          </div>
+        
+      </section>
+      <section aria-labelledby="t2" style="flex:1 1 280px;background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px;box-sizing:border-box">
+        <h2 id="t2" style="margin:0 0 12px;font-size:19px;font-family:'Libre Baskerville',Georgia,serif">Paid through</h2>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">2026</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#A76B19;height:18px;border-radius:4px;width:50%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">56</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">2027</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#A76B19;height:18px;border-radius:4px;width:100%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">111</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">2028</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#A76B19;height:18px;border-radius:4px;width:7%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">8</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 60px;font-weight:600">2029</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#A76B19;height:18px;border-radius:4px;width:2%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">2</div>
+          </div>
+        
+        <p style="margin:12px 0 0;color:#4F5A62;font-size:15px">Members whose dues run out this year are the first to renew.</p>
+      </section>
+      <section aria-labelledby="t3" style="flex:1 1 280px;background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px;box-sizing:border-box">
+        <h2 id="t3" style="margin:0 0 12px;font-size:19px;font-family:'Libre Baskerville',Georgia,serif">By membership type</h2>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 120px;font-weight:600;font-size:16px">1 Year</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#123D78;height:18px;border-radius:4px;width:100%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">161</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 120px;font-weight:600;font-size:16px">PUFL renewal</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#123D78;height:18px;border-radius:4px;width:22%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">35</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 120px;font-weight:600;font-size:16px">Transfer</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#123D78;height:18px;border-radius:4px;width:4%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">6</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+            <div style="flex:0 0 120px;font-weight:600;font-size:16px">PUFL purchase</div>
+            <div style="flex:1;background:#EFE6D6;border-radius:4px;height:18px"><div style="background:#123D78;height:18px;border-radius:4px;width:1%"></div></div>
+            <div style="flex:0 0 36px;text-align:right;font-weight:700">2</div>
+          </div>
+        
+      </section>
+    </div>
+
+    <!-- Last import -->
+    <section aria-labelledby="li" style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px">
+      <h2 id="li" style="margin:0 0 12px;font-size:21px;font-family:'Libre Baskerville',Georgia,serif">What changed in the last import</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        
+          <div style="flex:1 1 160px;background:#F5EAD8;border-radius:6px;padding:12px 16px"><span style="font-size:28px;font-weight:700">3</span> <span style="font-weight:600">added</span></div>
+        
+          <div style="flex:1 1 160px;background:#F5EAD8;border-radius:6px;padding:12px 16px"><span style="font-size:28px;font-weight:700">12</span> <span style="font-weight:600">updated</span></div>
+        
+          <div style="flex:1 1 160px;background:#F5EAD8;border-radius:6px;padding:12px 16px"><span style="font-size:28px;font-weight:700">2</span> <span style="font-weight:600">archived</span></div>
+        
+      </div>
+      <p style="margin:12px 0 0;color:#4F5A62;font-size:15px">Totals come from the current roster export; this page is a layout preview. Opening any individual member record requires the same role and is written to the audit log.</p>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

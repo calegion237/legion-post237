@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authenticator code · Post 237 portal mockup</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF3E8}
+a{color:#123D78}a:hover{color:#071F32}
+</style>
+
+
+</head>
+<body>
+
+<div style="width:100%;min-height:760px;box-sizing:border-box;background:#FAF3E8;display:flex;flex-direction:column;font-family:'Source Sans 3',system-ui,sans-serif;color:#101B29;font-size:18px;line-height:1.55">
+  <div style="background:#071F32;color:#FFF9ED;padding:20px 32px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap">
+    <span style="display:block;width:64px;border-top:3px solid #A76B19"></span>
+    <div style="text-align:center">
+      <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;font-weight:700">American Legion Post 237</div>
+      <div style="font-size:15px;letter-spacing:0.14em;text-transform:uppercase;color:#E9AE40;font-weight:600">Member Portal</div>
+    </div>
+    <span style="display:block;width:64px;border-top:3px solid #A76B19"></span>
+  </div>
+
+  <div style="flex:1;display:flex;justify-content:center;align-items:flex-start;padding:48px 24px">
+    <div style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:24px">
+      <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #A76B19;border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:20px">
+        <div>
+          <p style="margin:0 0 4px;font-size:15px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4F5A62">Step 2 of 2</p>
+          <h1 style="margin:0;font-family:'Libre Baskerville',Georgia,serif;font-size:30px">Enter your authenticator code</h1>
+          <p style="margin:8px 0 0;color:#4F5A62">Your role can see member information, so we ask for a second check. Open your authenticator app and type the 6-digit code for Post 237.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="code" style="font-weight:600">6-digit code</label>
+          <input id="code" type="text" value="482 913" style="height:60px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:28px;letter-spacing:0.3em;text-align:center;border:2px solid #4F5A62;border-radius:6px;background:#FFFFFF;color:#101B29">
+        </div>
+
+        <a href="dashboard.html" style="display:block;text-align:center;text-decoration:none;background:#071F32;color:#FFF9ED;font-weight:700;font-size:19px;padding:14px 20px;border-radius:6px;border:2px solid #071F32">Verify and continue</a>
+
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:17px;border-top:1px solid rgba(16,27,41,0.2);padding-top:16px">
+          <a href="#">Use a recovery code instead</a>
+          <a href="sign-in.html">Back to sign in</a>
+        </div>
+      </div>
+
+      <div style="background:#F5EAD8;border-radius:8px;padding:20px 24px;font-size:17px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-weight:700">First time with an authenticator app?</div>
+        <div style="color:#4F5A62">The first sign-in for these roles shows a QR code to scan with an app such as Google Authenticator, Microsoft Authenticator or 1Password, plus a set of recovery codes to keep somewhere safe.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:20px 32px;border-top:1px solid rgba(16,27,41,0.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:16px;color:#4F5A62">
+    <span>Authorized members only. Sign-ins and record views are logged.</span>
+    <span><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">calegion237.org</a></span>
+  </div>
+</div>
+
+</body>
+</html>

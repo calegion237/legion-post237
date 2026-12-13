@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster import preview · Post 237 portal mockup</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF3E8}
+a{color:#123D78}a:hover{color:#071F32}
+</style>
+
+
+</head>
+<body>
+
+<div style="width:100%;min-height:1000px;box-sizing:border-box;background:#FAF3E8;display:flex;flex-wrap:wrap;font-family:'Source Sans 3',system-ui,sans-serif;color:#101B29;font-size:17px;line-height:1.5">
+
+  <nav aria-label="Portal" style="flex:0 0 256px;background:#071F32;color:#FFF9ED;padding:24px 0;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+    <div style="padding:0 24px 20px;border-bottom:1px solid rgba(255,249,237,0.2);margin-bottom:12px">
+      <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:19px;font-weight:700;line-height:1.25">American Legion<br>Post 237</div>
+      <div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#E9AE40;font-weight:600;margin-top:6px">Member Portal</div>
+    </div>
+    <a href="dashboard.html" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Dashboard</a>
+    <a href="#" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Members</a>
+    <a href="roster-import.html" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid #E9AE40;background:rgba(255,249,237,0.1);font-weight:700">Roster import</a>
+    <a href="users.html" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Users and roles</a>
+    <a href="#" style="color:#FFF9ED;text-decoration:none;padding:11px 24px;border-left:4px solid transparent">Audit log</a>
+    <div style="margin-top:auto;padding:16px 24px 0;border-top:1px solid rgba(255,249,237,0.2);font-size:15px">
+      <div style="font-weight:700">Alex Sample</div>
+      <div>Manage Membership</div>
+      <div style="margin-top:8px"><a href="sign-in.html" style="color:#E9AE40">Sign out</a></div>
+    </div>
+  </nav>
+
+  <main style="flex:999 1 560px;min-width:0;padding:32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+    <div>
+      <p style="margin:0 0 4px;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#4F5A62">Membership</p>
+      <h1 style="margin:0;font-family:'Libre Baskerville',Georgia,serif;font-size:34px">Roster import</h1>
+      <span style="display:block;width:64px;margin-top:10px;border-top:3px solid #A76B19"></span>
+    </div>
+
+    <!-- Steps -->
+    <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;font-weight:600">
+      <li style="padding:6px 14px;border-radius:99px;background:#DCE3EA;color:#101B29">1&nbsp; Upload file</li>
+      <li style="padding:6px 14px;border-radius:99px;background:#071F32;color:#FFF9ED">2&nbsp; Review changes</li>
+      <li style="padding:6px 14px;border-radius:99px;background:#EFE6D6;color:#4F5A62">3&nbsp; Confirm</li>
+    </ol>
+
+    <section style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+      <div>
+        <div style="font-weight:700">RosterData.csv</div>
+        <div style="color:#4F5A62;font-size:15px">204 rows read &nbsp;·&nbsp; columns match the National export</div>
+      </div>
+      <a href="#" style="font-weight:600">Choose a different file</a>
+    </section>
+
+    <!-- Summary -->
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #2F6B3A;border-radius:8px;padding:14px 18px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">New members</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:36px;font-weight:700;line-height:1.2">3</div>
+          <div style="font-size:15px;color:#4F5A62">will be added</div>
+        </div>
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #123D78;border-radius:8px;padding:14px 18px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Updated</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:36px;font-weight:700;line-height:1.2">12</div>
+          <div style="font-size:15px;color:#4F5A62">fields changed</div>
+        </div>
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #A76B19;border-radius:8px;padding:14px 18px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Archived</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:36px;font-weight:700;line-height:1.2">2</div>
+          <div style="font-size:15px;color:#4F5A62">not in this file</div>
+        </div>
+      
+        <div style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-top:4px solid #4F5A62;border-radius:8px;padding:14px 18px">
+          <div style="font-size:15px;font-weight:600;color:#4F5A62">Unchanged</div>
+          <div style="font-family:'Libre Baskerville',Georgia,serif;font-size:36px;font-weight:700;line-height:1.2">187</div>
+          <div style="font-size:15px;color:#4F5A62">no action</div>
+        </div>
+      
+    </div>
+
+    <!-- Changes table -->
+    <section aria-labelledby="chg" style="background:#FFFFFF;border:1px solid rgba(16,27,41,0.2);border-radius:8px;padding:20px 24px">
+      <h2 id="chg" style="margin:0 0 4px;font-size:21px;font-family:'Libre Baskerville',Georgia,serif">What will change</h2>
+      <p style="margin:0 0 12px;color:#4F5A62;font-size:16px">Nothing is saved until you confirm. Members missing from the file are archived, never deleted.</p>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;min-width:640px">
+          <caption style="position:absolute;left:-9999px">Sample of changes in this import</caption>
+          <thead>
+            <tr style="text-align:left;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#4F5A62">
+              <th scope="col" style="padding:8px 8px 8px 0">Action</th>
+              <th scope="col" style="padding:8px">Member ID</th>
+              <th scope="col" style="padding:8px">Name</th>
+              <th scope="col" style="padding:8px">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr style="border-top:1px solid rgba(16,27,41,0.15)">
+                <td style="padding:10px 8px 10px 0"><span style="display:inline-block;background:#DCEBDD;color:#14391B;padding:2px 10px;border-radius:99px;font-weight:700;font-size:15px">Add</span></td>
+                <td style="padding:10px 8px">000001</td>
+                <td style="padding:10px 8px">Pat Example</td>
+                <td style="padding:10px 8px;color:#4F5A62">New Active member, email on file</td>
+              </tr>
+            
+              <tr style="border-top:1px solid rgba(16,27,41,0.15)">
+                <td style="padding:10px 8px 10px 0"><span style="display:inline-block;background:#DCEBDD;color:#14391B;padding:2px 10px;border-radius:99px;font-weight:700;font-size:15px">Add</span></td>
+                <td style="padding:10px 8px">000002</td>
+                <td style="padding:10px 8px">Jordan Placeholder</td>
+                <td style="padding:10px 8px;color:#4F5A62">New Active member, no email</td>
+              </tr>
+            
+              <tr style="border-top:1px solid rgba(16,27,41,0.15)">
+                <td style="padding:10px 8px 10px 0"><span style="display:inline-block;background:#DCE3EA;color:#0F2A44;padding:2px 10px;border-radius:99px;font-weight:700;font-size:15px">Update</span></td>
+                <td style="padding:10px 8px">000003</td>
+                <td style="padding:10px 8px">Sam Sample</td>
+                <td style="padding:10px 8px;color:#4F5A62">Paid through 2026 to 2027</td>
+              </tr>
+            
+              <tr style="border-top:1px solid rgba(16,27,41,0.15)">
+                <td style="padding:10px 8px 10px 0"><span style="display:inline-block;background:#DCE3EA;color:#0F2A44;padding:2px 10px;border-radius:99px;font-weight:700;font-size:15px">Update</span></td>
+                <td style="padding:10px 8px">000004</td>
+                <td style="padding:10px 8px">Casey Mockup</td>
+                <td style="padding:10px 8px;color:#4F5A62">Email address changed</td>
+              </tr>
+            
+              <tr style="border-top:1px solid rgba(16,27,41,0.15)">
+                <td style="padding:10px 8px 10px 0"><span style="display:inline-block;background:#DCE3EA;color:#0F2A44;padding:2px 10px;border-radius:99px;font-weight:700;font-size:15px">Update</span></td>
+                <td style="padding:10px 8px">000005</td>
+                <td style="padding:10px 8px">Riley Demo</td>
+                <td style="padding:10px 8px;color:#4F5A62">Phone number changed</td>
+              </tr>
+            
+              <tr style="border-top:1px solid rgba(16,27,41,0.15)">
+                <td style="padding:10px 8px 10px 0"><span style="display:inline-block;background:#EFE6D6;color:#4A3A12;padding:2px 10px;border-radius:99px;font-weight:700;font-size:15px">Archive</span></td>
+                <td style="padding:10px 8px">000006</td>
+                <td style="padding:10px 8px">Taylor Test</td>
+                <td style="padding:10px 8px;color:#4F5A62">Missing from file, status was Expired</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Problems -->
+    <section aria-labelledby="prob" style="background:#FFF4E0;border:1px solid #A76B19;border-radius:8px;padding:20px 24px">
+      <h2 id="prob" style="margin:0 0 8px;font-size:19px;font-family:'Libre Baskerville',Georgia,serif">4 rows need a look</h2>
+      <ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px">
+        <li>2 Active members have no email, so they will not be able to sign in.</li>
+        <li>1 email address is used by two members. Each signs in with their own Member ID.</li>
+        <li>1 status value had a trailing space and was cleaned up automatically.</li>
+      </ul>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <a href="dashboard.html" style="display:inline-block;text-decoration:none;background:#071F32;color:#FFF9ED;font-weight:700;padding:13px 24px;border-radius:6px;border:2px solid #071F32">Confirm and import</a>
+      <a href="dashboard.html" style="display:inline-block;text-decoration:none;color:#071F32;font-weight:700;padding:13px 24px;border-radius:6px;border:2px solid #071F32">Cancel</a>
+      <span style="color:#4F5A62;font-size:15px">This import will be recorded in the audit log under your name.</span>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
