@@ -1,7 +1,9 @@
 /** Usernames are Member IDs (or an admin-chosen name). Anything else is rejected before it reaches the database. */
 export function normalizeUsername(raw: string): string | null {
   const u = raw.trim().toLowerCase();
-  return /^[a-z0-9._-]{1,40}$/.test(u) ? u : null;
+  if (!/^[a-z0-9._-]{1,40}$/.test(u)) return null;
+  // Member IDs are printed with leading zeros; people leave them off. Numeric IDs are compared without them.
+  return /^[0-9]+$/.test(u) ? u.replace(/^0+(?=[0-9])/, "") : u;
 }
 
 export const SUPER_ADMIN_USERNAME = "portaladmin";

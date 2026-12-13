@@ -11,11 +11,14 @@ import { loginAddress } from "./usernames";
  */
 export async function sendMemberPasswordLink(username: string, base: string, ip: string) {
   const db = createAdminClient();
-  const { data: m } = await db
+  // Roster IDs keep their leading zeros, the typed username does not: find the roster row with the same number.
+  const { data: candidates } = await db
     .from("members")
     .select("member_id, email, status, archived_at")
-    .in("member_id", [username, username.toUpperCase()])
-    .maybeSingle();
+    .like("member_id", `%${username.replace(/[%_]/g, "")}`)
+    .limit(20);
+  const canon = (id: string) => (/^[0-9]+$/.test(id) ? id.replace(/^0+(?=[0-9])/, "") : id.toLowerCase());
+  const m = candidates?.find((c) => canon(c.member_id) === username);
   if (!m || m.status !== "Active" || m.archived_at || !m.email) {
     await logEvent({ action: "reset.skipped", username, ip });
     return;

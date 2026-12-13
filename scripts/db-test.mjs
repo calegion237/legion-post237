@@ -64,6 +64,9 @@ try {
   await q("insert into public.members (member_id, name, email, status) values ('S1', 'Share One', 'same@example.org', 'Active'), ('S2', 'Share Two', 'same@example.org', 'Active')");
   await mustWork("gate: first member on a shared email allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 's1@portal.calegion237.org')");
   await mustWork("gate: second member on a shared email allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 's2@portal.calegion237.org')");
+  await q("insert into public.members (member_id, name, email, status) values ('0009876', 'Zero Lead', 'z@example.org', 'Active')");
+  await mustWork("gate: numeric ID works without its leading zeros", "insert into auth.users (id, email) values (gen_random_uuid(), '9876@portal.calegion237.org')");
+  ok("gate: ID without zeros links to the roster row", (await rows("select 1 from public.portal_users where username='9876' and member_id='0009876'")).length === 1);
   ok("gate: member provisioned with roster link", (await rows(`select 1 from public.portal_users where auth_user_id='${member}' and member_id='T1'`)).length === 1);
   await q("insert into public.admin_added_users (username, display_name, reset_email) values ('helper', 'Helper', 'h@example.org')");
   await mustWork("gate: admin-added user allowed", "insert into auth.users (id, email) values (gen_random_uuid(), 'helper@portal.calegion237.org')");

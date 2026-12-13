@@ -6,6 +6,9 @@ describe("usernames", () => {
   it("accepts Member IDs and rejects anything odd", () => {
     expect(normalizeUsername(" 1234567 ")).toBe("1234567");
     expect(normalizeUsername("PortalAdmin")).toBe("portaladmin");
+    expect(normalizeUsername("000205494310")).toBe("205494310");
+    expect(normalizeUsername("205494310")).toBe("205494310");
+    expect(normalizeUsername("000")).toBe("0");
     expect(normalizeUsername("a@b.com")).toBeNull();
     expect(normalizeUsername("")).toBeNull();
     expect(normalizeUsername("x".repeat(41))).toBeNull();

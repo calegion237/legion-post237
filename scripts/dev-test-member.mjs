@@ -36,7 +36,7 @@ try {
     );
     console.log("added; email on file:", !!email, "status:", r[12].trim());
   } else {
-    await db.query("delete from auth.users where email = $1", [`${id}@portal.calegion237.org`]);
+    await db.query("delete from auth.users where email = $1", [`${id.replace(/^0+(?=[0-9])/, "")}@portal.calegion237.org`]);
     await db.query("delete from public.members where member_id = $1", [id]);
     console.log("removed");
   }
