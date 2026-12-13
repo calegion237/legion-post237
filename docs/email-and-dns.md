@@ -58,3 +58,22 @@ Names only. Values are in `.env` locally.
 - Preview command: `npx opennextjs-cloudflare upload`. Plain `wrangler versions upload` or `wrangler preview`
   need the OpenNext build output (`.open-next/`) to exist first.
 - Node version: `.nvmrc` is 24. Set `NODE_VERSION=24` as a build variable if the build image ignores it.
+
+## Portal sign-in and Supabase auth (card #23)
+
+- **Super Admin address:** `portaladmin@calegion237.org`, forwarded by Cloudflare Email Routing to
+  `calegion237@gmail.com`. If that inbox is ever lost, re-point the rule in Cloudflare (a separate login) and reset
+  the password. New routing rules take several minutes to go live; a send before then bounces, and Resend then
+  suppresses the address (clear it under Resend suppressions after the rule is live).
+- **Supabase auth email** is sent through Resend SMTP: host `smtp.resend.com`, port 465, user `resend`, password is
+  the send-only key, from `Post 237 Portal <noreply@send.calegion237.org>`. Verified 2026-12-13: a Supabase
+  password-reset email to `portaladmin@` was delivered via Resend.
+- **Supabase settings** (set through the Management API, 2026-12-13): `site_url` `https://calegion237.org`; redirect
+  allow-list `https://calegion237.org/**` and `http://localhost:3000/**`; minimum password length 12; auth emails
+  limit 30 per hour; TOTP enrollment and verification enabled; public sign-up left enabled (the database gate in
+  #24 does the blocking).
+- **Plan: Free.** Leaked-password protection (HaveIBeenPwned) and configurable session timeout/inactivity limits
+  are Pro-only, so they are not set. Session limits will be enforced in our own code if needed (see requirements
+  open question 5).
+- A temporary Supabase organization access token (`SUPABASE_ORGANIZATION_ACCESS_TOKEN`, local `.env` only) was used
+  to change these settings. The project secret key cannot change project settings. Delete the token when finished.
