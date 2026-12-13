@@ -35,6 +35,13 @@ describe("parseRoster", () => {
     const { problems } = parseRoster(`${head}\n${line()}\n${line()}\n${line({ 0: "2", 6: "nope" })}\n${line({ 0: "3", 11: "20x7" })}\n`);
     expect(problems.map((p) => p.line)).toEqual([3, 4, 5]);
   });
+  it("treats IDs that differ only by leading zeros as duplicates", () => {
+    const { problems } = parseRoster(`${head}
+${line({ 0: "000123" })}
+${line({ 0: "123" })}
+`);
+    expect(problems).toHaveLength(1);
+  });
   it("rejects an empty file and a header-only file", () => {
     expect(parseRoster("").problems).toHaveLength(1);
     expect(parseRoster(`${head}\n`).problems).toHaveLength(1);

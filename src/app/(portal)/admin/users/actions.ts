@@ -40,15 +40,18 @@ export async function addUser(_: ActionState, form: FormData): Promise<ActionSta
   const { data: row } = await g.supabase.from("portal_users").select("auth_user_id").eq("username", username).maybeSingle();
   if (!row) return { error: "The account was created but could not be found. Refresh the page." };
   await logEvent({ action: "user.added", username: g.access.username, actor: g.uid, targetType: "user", targetId: row.auth_user_id });
+  let roleFailed = false;
   if (role) {
     const { error } = await g.supabase.from("user_roles").insert({ auth_user_id: row.auth_user_id, role_key: role });
-    if (error && error.code !== "23505") return { error: DENIED };
+    roleFailed = !!error && error.code !== "23505";
   }
   const base = await origin();
   const ip = await clientIp();
   after(() => sendMemberPasswordLink(username, base, ip)); // emails them their set-password link
   revalidatePath("/admin/users");
-  return { message: "Added. We are emailing them a link to set their password." };
+  return roleFailed
+    ? { error: "The account was added and a link is on its way, but the role could not be given. Try the role again from the list." }
+    : { message: "Added. We are emailing them a link to set their password." };
 }
 
 export async function toggleRole(_: ActionState, form: FormData): Promise<ActionState> {

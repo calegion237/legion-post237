@@ -25,14 +25,9 @@ export async function ensureAccount(login: string): Promise<boolean> {
  */
 export async function sendMemberPasswordLink(username: string, base: string, ip: string) {
   const db = createAdminClient();
-  // Roster IDs keep their leading zeros, the typed username does not: find the roster row with the same number.
-  const { data: candidates } = await db
-    .from("members")
-    .select("member_id, email, status, archived_at")
-    .like("member_id", `%${username.replace(/[%_]/g, "")}`)
-    .limit(20);
-  const canon = (id: string) => (/^[0-9]+$/.test(id) ? id.replace(/^0+(?=[0-9])/, "") : id.toLowerCase());
-  const m = candidates?.find((c) => canon(c.member_id) === username);
+  // Roster IDs keep their leading zeros and the typed username does not; the database compares them the same way.
+  const { data: rows } = await db.rpc("member_for_username", { p_username: username });
+  const m = (rows as { member_id: string; email: string | null; status: string; archived_at: string | null }[] | null)?.[0];
   if (!m || m.status !== "Active" || m.archived_at || !m.email) {
     await logEvent({ action: "reset.skipped", username, ip });
     return;

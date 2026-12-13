@@ -153,8 +153,15 @@ export async function finishEnroll(prev: EnrollState, form: FormData): Promise<E
   }
   const codes = generateRecoveryCodes();
   const db = createAdminClient();
-  await db.from("recovery_codes").delete().eq("auth_user_id", auth.user.id);
-  await db.from("recovery_codes").insert(codes.map((c) => ({ auth_user_id: auth.user.id, code_hash: hashRecoveryCode(normalizeRecoveryCode(c)!) })));
+  const cleared = await db.from("recovery_codes").delete().eq("auth_user_id", auth.user.id);
+  const stored = await db
+    .from("recovery_codes")
+    .insert(codes.map((c) => ({ auth_user_id: auth.user.id, code_hash: hashRecoveryCode(normalizeRecoveryCode(c)!) })));
+  if (cleared.error || stored.error) {
+    // Do not show codes that were not saved. Undo the authenticator so setup can be started again cleanly.
+    await db.auth.admin.mfa.deleteFactor({ id: prev.factorId, userId: auth.user.id });
+    return { error: "We could not save your recovery codes, so setup was cancelled. Please begin again." };
+  }
   await logEvent({ action: "mfa.enrolled", username, actor: auth.user.id });
   return { recoveryCodes: codes };
 }
@@ -183,7 +190,17 @@ export async function submitRecoveryCode(_: FormState, form: FormData): Promise<
     await logEvent({ action: "recovery.failed", username, actor: auth.user.id, ip });
     return { error: "That recovery code isn't right, or has already been used." };
   }
-  await db.from("recovery_codes").update({ used_at: new Date().toISOString() }).eq("id", row.id);
+  // Claim the code in one step so two simultaneous tries cannot both succeed.
+  const { data: claimed } = await db
+    .from("recovery_codes")
+    .update({ used_at: new Date().toISOString() })
+    .eq("id", row.id)
+    .is("used_at", null)
+    .select("id");
+  if (!claimed?.length) {
+    await logEvent({ action: "recovery.failed", username, actor: auth.user.id, ip });
+    return { error: "That recovery code isn't right, or has already been used." };
+  }
   const { data: factors } = await db.auth.admin.mfa.listFactors({ userId: auth.user.id });
   for (const f of factors?.factors ?? []) await db.auth.admin.mfa.deleteFactor({ id: f.id, userId: auth.user.id });
   await logEvent({ action: "mfa.recovery_used", username, actor: auth.user.id, ip });

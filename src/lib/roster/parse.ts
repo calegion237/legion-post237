@@ -72,6 +72,8 @@ export function parseCsv(input: string): string[][] {
   return rows;
 }
 
+/** Numeric Member IDs are the same with or without leading zeros; other IDs ignore case (matches the database). */
+const canonId = (id: string) => (/^[0-9]+$/.test(id) ? id.replace(/^0+(?=[0-9])/, "") : id.toLowerCase());
 const clean = (v: string | undefined) => (v ?? "").trim();
 const orNull = (v: string) => (v === "" ? null : v);
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -109,8 +111,8 @@ export function parseRoster(csv: string): ParsedRoster {
     }
     const [id, name, post, type, address, undeliverable, email, phone, branch, era, years, paid, status] = cells.map(clean);
     if (!id) return void problems.push({ line, message: "Missing Member ID" });
-    if (seen.has(id)) return void problems.push({ line, message: `Member ID ${id} appears more than once` });
-    seen.add(id);
+    if (seen.has(canonId(id))) return void problems.push({ line, message: `Member ID ${id} appears more than once` });
+    seen.add(canonId(id));
     if (!name) problems.push({ line, message: `Member ${id} has no name` });
     if (!status) problems.push({ line, message: `Member ${id} has no status` });
     const mail = email.toLowerCase();

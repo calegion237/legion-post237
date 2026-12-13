@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // runtime optimizer, which needs a Cloudflare Images binding, is not used.
   images: { unoptimized: true },
   poweredByHeader: false,
+  // The roster upload is a Server Action; the app itself caps files at 2 MB (see admin/roster/actions.ts).
+  experimental: { serverActions: { bodySizeLimit: '3mb' } },
   // The old Weebly site's URLs (see src/lib/redirects.ts and docs/legacy-redirects.md).
   async redirects() {
     return legacyRedirects.map(({ source, destination, permanent }) => ({ source, destination, permanent }));
