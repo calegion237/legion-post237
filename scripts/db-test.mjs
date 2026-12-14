@@ -133,9 +133,9 @@ try {
     (await rows("select 1 from public.members where member_id='T2' and archived_at is not null")).length === 1);
   ok("import is audited", (await rows(`select 1 from public.audit_log where action='roster.imported' and actor='${clerk}'`)).length === 1);
   ok("member cannot read the dashboard", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select public.membership_summary()")))).e);
-  ok("manage membership reads the dashboard and it is logged",
+  ok("manage membership reads the dashboard (not logged)",
     !!(await as("authenticated", clerk, "aal2", async () => (await q("select public.membership_summary() s")).rows[0].s)).by_status &&
-    (await rows(`select 1 from public.audit_log where action='dashboard.viewed' and actor='${clerk}'`)).length === 1);
+    (await rows(`select 1 from public.audit_log where action='dashboard.viewed' and actor='${clerk}'`)).length === 0);
   await q("update public.members set archived_at = null where member_id in ('T2', 'T3', 'T4', 'T5', 'S1', 'S2', '0009876')");
 
   // Roles that require MFA do nothing without MFA

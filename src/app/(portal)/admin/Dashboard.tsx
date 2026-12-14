@@ -2,7 +2,6 @@ import { A } from "@/components/A";
 import styles from "./admin.module.css";
 
 type Count = { label: string; n: number };
-type Person = { member_id: string; name: string; year?: number };
 export type Summary = {
   year: number;
   by_status: Count[];
@@ -11,10 +10,10 @@ export type Summary = {
   by_branch: Count[];
   by_era: Count[];
   by_paid_through: Count[];
-  expiring: Person[];
-  no_email: Person[];
+  expiring: number;
+  no_email: number;
   undeliverable: number;
-  shared_email: { n: number; members: Person[] }[];
+  shared_email: number;
   accounts: number;
   last_import: { id: number; run_at: string; file_name: string | null; added: number; updated: number; archived: number } | null;
 };
@@ -61,32 +60,9 @@ function Stat({ value, label, tone }: { value: number | string; label: string; t
   );
 }
 
-function People({ title, people, empty, showYear }: { title: string; people: Person[]; empty: string; showYear?: boolean }) {
-  return (
-    <section className={styles.panel} aria-label={title}>
-      <h2>
-        {title} ({people.length})
-      </h2>
-      {people.length === 0 ? (
-        <p>{empty}</p>
-      ) : (
-        <ul className={styles.plainList}>
-          {people.slice(0, 50).map((p) => (
-            <li key={p.member_id}>
-              {p.name} <span className={styles.sub}>{p.member_id}{showYear && p.year ? ` · paid through ${p.year}` : ""}</span>
-            </li>
-          ))}
-          {people.length > 50 ? <li className={styles.sub}>and {people.length - 50} more</li> : null}
-        </ul>
-      )}
-    </section>
-  );
-}
-
 export function Dashboard({ s, canImport }: { s: Summary; canImport: boolean }) {
   const count = (label: string) => s.by_status.find((x) => x.label === label)?.n ?? 0;
   const active = count("Active");
-  const sharedPeople = s.shared_email.reduce((t, g) => t + g.members.length, 0);
   return (
     <>
       <p className={styles.eyebrow}>Membership</p>
@@ -116,10 +92,10 @@ export function Dashboard({ s, canImport }: { s: Summary; canImport: boolean }) 
       </div>
 
       <div className={styles.stats}>
-        <Stat value={s.expiring.length} label={`Active, paid through ${s.year} or earlier`} tone={s.expiring.length ? "warn" : undefined} />
-        <Stat value={s.no_email.length} label="Active, no email (cannot sign in)" tone={s.no_email.length ? "warn" : undefined} />
+        <Stat value={s.expiring} label={`Active, paid through ${s.year} or earlier`} tone={s.expiring ? "warn" : undefined} />
+        <Stat value={s.no_email} label="Active, no email (cannot sign in)" tone={s.no_email ? "warn" : undefined} />
         <Stat value={s.undeliverable} label="Active, mail undeliverable" tone={s.undeliverable ? "warn" : undefined} />
-        <Stat value={sharedPeople} label="Active, sharing an email" />
+        <Stat value={s.shared_email} label="Active, sharing an email" />
       </div>
 
       <div className={styles.grid2}>
@@ -129,17 +105,6 @@ export function Dashboard({ s, canImport }: { s: Summary; canImport: boolean }) 
         <Bars title="Active members by dues paid through" rows={s.by_paid_through} />
       </div>
 
-      <People title={`Dues due by end of ${s.year}`} people={s.expiring} empty="No Active member is paid through only this year." showYear />
-      <People title="Active members with no email" people={s.no_email} empty="Every Active member has an email on file." />
-      {s.shared_email.length ? (
-        <section className={styles.panel} aria-label="Members sharing an email">
-          <h2>Members sharing one email address ({s.shared_email.length} {s.shared_email.length === 1 ? "address" : "addresses"})</h2>
-          {s.shared_email.map((g, i) => (
-            <p key={i}>{g.members.map((m) => `${m.name} (${m.member_id})`).join(", ")}</p>
-          ))}
-        </section>
-      ) : null}
-      <p className={styles.sub}>Opening this page is recorded in the audit log.</p>
     </>
   );
 }

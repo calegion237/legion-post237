@@ -17,10 +17,10 @@ const summary: Summary = {
   ],
   by_era: [{ label: "GW_TERRORISM", n: 26 }],
   by_paid_through: [{ label: "2027", n: 111 }],
-  expiring: [{ member_id: "1", name: "Doe, Jane", year: 2026 }],
-  no_email: [],
+  expiring: 12,
+  no_email: 0,
   undeliverable: 3,
-  shared_email: [{ n: 2, members: [{ member_id: "1", name: "A" }, { member_id: "2", name: "B" }] }],
+  shared_email: 2,
   accounts: 2,
   last_import: { id: 1, run_at: "2026-12-13T20:00:00Z", file_name: "roster.csv", added: 203, updated: 1, archived: 0 },
 };
@@ -33,7 +33,7 @@ describe("Dashboard", () => {
     expect(screen.getByRole("heading", { name: "Membership dashboard" })).toBeTruthy();
     expect(screen.getByText("Active members")).toBeTruthy();
     expect(screen.getByText("Gulf War / Terrorism")).toBeTruthy();
-    expect(screen.getByText("Doe, Jane", { exact: false })).toBeTruthy();
+    expect(screen.queryByText("Doe, Jane", { exact: false })).toBeNull();
     expect(screen.getByRole("link", { name: "Import a newer roster" })).toBeTruthy();
   });
   it("hides the import link without the permission and handles no import yet", () => {
