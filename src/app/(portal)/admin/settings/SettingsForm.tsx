@@ -6,17 +6,20 @@ import styles from "../admin.module.css";
 import { saveSettings } from "./actions";
 
 export type Settings = {
-  post_name: string; post_number: string; department: string; street: string; mailing_address: string;
-  city: string; state: string; zip: string; phone: string; email: string; website: string;
+  post_name: string; post_number: string; street: string; mailing_address: string;
+  city: string; state: string; zip: string; phone: string; email: string;
   meeting_info: string; notes: string; membership_goal: number | null; goal_set_at: string | null;
 };
 
-function Field({ name, label, value, hint, type = "text", wide, area }: {
-  name: string; label: string; value: string | number | null; hint?: string; type?: string; wide?: boolean; area?: boolean;
+const sizes = { xs: styles.sizeXs, sm: styles.sizeSm, md: styles.sizeMd, lg: styles.sizeLg } as const;
+
+/** size is how much room the value needs: xs a ZIP code, sm a phone number, md a city or email, lg a street or Post name. */
+function Field({ name, label, value, hint, type = "text", size = "md", area }: {
+  name: string; label: string; value: string | number | null; hint?: string; type?: string; size?: keyof typeof sizes; area?: boolean;
 }) {
   const hintId = hint ? `${name}-hint` : undefined;
   return (
-    <div className={`${styles.field} ${wide ? styles.fieldWide : ""}`}>
+    <div className={`${styles.field} ${sizes[size]}`}>
       <label htmlFor={name}>{label}</label>
       {area ? (
         <textarea id={name} name={name} defaultValue={value ?? ""} rows={3} maxLength={2000} aria-describedby={hintId} />
@@ -75,17 +78,15 @@ export function SettingsForm({ s }: { s: Settings }) {
 
       <section role="tabpanel" id="panel-general" aria-labelledby="tab-general" hidden={tab !== "general"} className={styles.panel}>
         <div className={styles.formGrid}>
-          <Field name="post_name" label="Post name" value={s.post_name} />
-          <Field name="post_number" label="Post number" value={s.post_number} />
-          <Field name="department" label="Department" value={s.department} />
-          <Field name="website" label="Website" value={s.website} />
-          <Field name="street" label="Street address" value={s.street} wide />
-          <Field name="city" label="City" value={s.city} />
-          <Field name="state" label="State" value={s.state} />
-          <Field name="zip" label="ZIP code" value={s.zip} />
-          <Field name="mailing_address" label="Mailing address, if different" value={s.mailing_address} wide />
-          <Field name="phone" label="Phone" value={s.phone} type="tel" />
-          <Field name="email" label="Email" value={s.email} type="email" />
+          <Field name="post_name" label="Post name" value={s.post_name} size="lg" />
+          <Field name="post_number" label="Post number" value={s.post_number} size="xs" />
+          <Field name="street" label="Street address" value={s.street} size="lg" />
+          <Field name="city" label="City" value={s.city} size="md" />
+          <Field name="state" label="State" value={s.state} size="xs" />
+          <Field name="zip" label="ZIP code" value={s.zip} size="xs" />
+          <Field name="mailing_address" label="Mailing address, if different" value={s.mailing_address} size="lg" />
+          <Field name="phone" label="Phone" value={s.phone} type="tel" size="sm" />
+          <Field name="email" label="Email" value={s.email} type="email" size="md" />
         </div>
       </section>
 
@@ -96,15 +97,15 @@ export function SettingsForm({ s }: { s: Settings }) {
           {s.goal_set_at ? ` Last changed ${new Date(s.goal_set_at).toLocaleDateString("en-US", { dateStyle: "long" })}.` : ""}
         </p>
         <div className={styles.formGrid}>
-          <Field name="membership_goal" label="Goal (number of members)" value={s.membership_goal} type="number" hint="Leave blank for no goal." />
+          <Field name="membership_goal" label="Goal (number of members)" value={s.membership_goal} type="number" size="sm" hint="Leave blank for no goal." />
         </div>
         <h2>Schedule</h2>
         <div className={styles.formGrid}>
-          <Field name="meeting_info" label="Meeting schedule and place" value={s.meeting_info} wide area />
+          <Field name="meeting_info" label="Meeting schedule and place" value={s.meeting_info} size="lg" area />
         </div>
         <h2>Notes</h2>
         <div className={styles.formGrid}>
-          <Field name="notes" label="Notes" value={s.notes} wide area hint="For officers only. Not shown on the public website." />
+          <Field name="notes" label="Notes" value={s.notes} size="lg" area hint="For officers only. Not shown on the public website." />
         </div>
       </section>
 

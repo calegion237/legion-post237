@@ -421,12 +421,28 @@
   resize: vertical;
 }
 .formGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
 }
-.fieldWide {
-  grid-column: 1 / -1;
+.formGrid .field {
+  max-width: 100%;
+}
+.sizeXs {
+  width: 9rem;
+}
+.sizeSm {
+  width: 15rem;
+}
+.sizeMd {
+  width: 22rem;
+}
+.sizeLg {
+  width: 34rem;
+}
+.formGrid .field input,
+.formGrid .field textarea {
+  width: 100%;
 }
 .tabs {
   display: flex;

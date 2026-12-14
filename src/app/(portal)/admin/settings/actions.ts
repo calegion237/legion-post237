@@ -7,8 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 export type SettingsState = { error?: string; message?: string } | null;
 
 export const SETTING_FIELDS = [
-  "post_name", "post_number", "department", "street", "mailing_address", "city", "state", "zip",
-  "phone", "email", "website", "meeting_info", "notes", "membership_goal",
+  "post_name", "post_number", "street", "mailing_address", "city", "state", "zip",
+  "phone", "email", "meeting_info", "notes", "membership_goal",
 ] as const;
 
 export async function saveSettings(_: SettingsState, form: FormData): Promise<SettingsState> {
