@@ -477,3 +477,6 @@
 .panel .formGrid + h2 {
   margin-top: 28px;
 }
+.panel .formGrid + .formGrid {
+  margin-top: 16px;
+}

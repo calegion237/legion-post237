@@ -77,14 +77,25 @@ export function SettingsForm({ s }: { s: Settings }) {
       </div>
 
       <section role="tabpanel" id="panel-general" aria-labelledby="tab-general" hidden={tab !== "general"} className={styles.panel}>
+        <h2>The Post</h2>
         <div className={styles.formGrid}>
           <Field name="post_name" label="Post name" value={s.post_name} size="lg" />
           <Field name="post_number" label="Post number" value={s.post_number} size="xs" />
+        </div>
+        <h2>Address</h2>
+        <div className={styles.formGrid}>
           <Field name="street" label="Street address" value={s.street} size="lg" />
+        </div>
+        <div className={styles.formGrid}>
           <Field name="city" label="City" value={s.city} size="md" />
           <Field name="state" label="State" value={s.state} size="xs" />
           <Field name="zip" label="ZIP code" value={s.zip} size="xs" />
+        </div>
+        <div className={styles.formGrid}>
           <Field name="mailing_address" label="Mailing address, if different" value={s.mailing_address} size="lg" />
+        </div>
+        <h2>Contact</h2>
+        <div className={styles.formGrid}>
           <Field name="phone" label="Phone" value={s.phone} type="tel" size="sm" />
           <Field name="email" label="Email" value={s.email} type="email" size="md" />
         </div>
