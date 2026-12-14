@@ -12,6 +12,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   if (can("members.read")) items[0] = { href: "/admin", label: "Dashboard" };
   if (can("members.import")) items.push({ href: "/admin/roster", label: "Roster import" });
   if (can("users.manage")) items.push({ href: "/admin/users", label: "Users and roles" });
+  if (can("settings.manage")) items.push({ href: "/admin/settings", label: "Post settings" });
   if (can("audit.read")) items.push({ href: "/admin/audit", label: "Audit log" });
   const roles = access.is_super_admin ? ["Super Admin"] : (access.roles ?? []).map((r) => roleLabels[r] ?? r);
   return (

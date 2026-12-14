@@ -113,6 +113,22 @@ try {
   ok("roster searches are audited",
     (await rows(`select 1 from public.audit_log where action='members.searched' and actor='${admin}'`)).length >= 1);
 
+  // Post settings (the test runs in a rolled-back transaction, so the real settings are untouched)
+  const save = (uid, aal, json) => as("authenticated", uid, aal, () => savepoint(() => q("select public.save_post_settings($1::jsonb)", [JSON.stringify(json)])));
+  const base = { post_name: "American Legion Post 237", membership_goal: "190" };
+  ok("member cannot read the Post settings", !!(await as("authenticated", member, "aal2", () => savepoint(() => q("select public.get_post_settings()")))).e);
+  ok("manage membership cannot read the Post settings", !!(await as("authenticated", clerk, "aal2", () => savepoint(() => q("select public.get_post_settings()")))).e);
+  ok("portal admin without MFA cannot read the Post settings", !!(await as("authenticated", admin, "aal1", () => savepoint(() => q("select public.get_post_settings()")))).e);
+  ok("manage membership cannot save the Post settings", !!(await save(clerk, "aal2", base)).e);
+  ok("the settings table has no direct access", !!(await as("authenticated", admin, "aal2", () => savepoint(() => q("select * from public.post_settings")))).e);
+  ok("portal admin saves the settings and the goal date is stamped", !(await save(admin, "aal2", base)).e &&
+    (await as("authenticated", admin, "aal2", async () => (await q("select public.get_post_settings() s")).rows[0].s)).membership_goal === 190);
+  ok("a bad goal is refused", !!(await save(admin, "aal2", { ...base, membership_goal: "-5" })).e);
+  ok("a bad email is refused", !!(await save(admin, "aal2", { ...base, email: "nope" })).e);
+  ok("an empty Post name is refused", !!(await save(admin, "aal2", { ...base, post_name: " " })).e);
+  ok("settings changes are audited", (await rows(`select 1 from public.audit_log where action='settings.updated' and actor='${admin}'`)).length >= 1);
+  ok("the dashboard carries the goal", (await as("authenticated", clerk, "aal2", async () => (await q("select public.membership_summary() s")).rows[0].s)).goal?.goal === 190);
+
   // Roster import and dashboard
   const rowsJson = JSON.stringify([
     { member_id: "T1", name: "Test Active", email: "t1@example.org", status: "Active", undeliverable: false },
@@ -191,7 +207,7 @@ try {
   ok("Super Admin without MFA has no permissions",
     (await as("authenticated", superId, "aal1", async () => (await q("select public.my_access() a")).rows[0].a)).permissions.length === 0);
   ok("Super Admin with MFA has every permission",
-    (await as("authenticated", superId, "aal2", async () => (await q("select public.my_access() a")).rows[0].a)).permissions.length === 5);
+    (await as("authenticated", superId, "aal2", async () => (await q("select public.my_access() a")).rows[0].a)).permissions.length === 6);
 
   // Losing Active status ends access immediately
   await q("update public.members set status = 'Expired' where member_id = 'T2'");

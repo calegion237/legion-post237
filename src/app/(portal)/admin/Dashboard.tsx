@@ -16,6 +16,7 @@ export type Summary = {
   undeliverable: number;
   shared_email: number;
   accounts: number;
+  goal: { goal: number; set_at: string | null } | null;
   last_import: { id: number; run_at: string; file_name: string | null; added: number; updated: number; archived: number } | null;
 };
 
@@ -142,6 +143,9 @@ export function Dashboard({ s, canImport }: { s: Summary; canImport: boolean }) 
 
       <div className={styles.stats}>
         <Stat value={active} label="Active members" />
+        {s.goal ? (
+          <Stat value={`${Math.round((active / s.goal.goal) * 100)}%`} label={`of the ${s.goal.goal}-member goal`} />
+        ) : null}
         {s.by_status
           .filter((x) => x.label !== "Active")
           .map((x) => (

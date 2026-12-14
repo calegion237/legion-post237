@@ -31,6 +31,7 @@ const actions: Record<string, string> = {
   "member.viewed": "Viewed a member record",
   "members.searched": "Searched the roster",
   "roster.imported": "Imported the roster",
+  "settings.updated": "Changed the Post settings",
   "dashboard.viewed": "Opened the membership dashboard",
   signout: "Signed out",
 };

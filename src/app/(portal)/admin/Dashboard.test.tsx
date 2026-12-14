@@ -32,6 +32,7 @@ const summary: Summary = {
   undeliverable: 3,
   shared_email: 2,
   accounts: 2,
+  goal: { goal: 200, set_at: "2026-08-01T00:00:00Z" },
   last_import: { id: 1, run_at: "2026-12-13T20:00:00Z", file_name: "roster.csv", added: 203, updated: 1, archived: 0 },
 };
 
@@ -42,6 +43,8 @@ describe("Dashboard", () => {
     render(<Dashboard s={summary} canImport />);
     expect(screen.getByRole("heading", { name: "Membership dashboard" })).toBeTruthy();
     expect(screen.getByText("Active members")).toBeTruthy();
+    expect(screen.getByText("89%")).toBeTruthy(); // 177 of 200
+    expect(screen.getByText("of the 200-member goal")).toBeTruthy();
     expect(screen.getByText("Gulf War / Terrorism")).toBeTruthy();
     expect(screen.queryByText("Doe, Jane", { exact: false })).toBeNull();
     expect(screen.getByRole("link", { name: "Import a newer roster" })).toBeTruthy();
@@ -53,6 +56,10 @@ describe("Dashboard", () => {
     expect(labels("Members by service era")).toEqual(["Gulf War / Terrorism", "Vietnam", "Other", "Not recorded"]);
     expect(labels("Members by membership type")).toEqual(["1 Year Membership", "PUFL renewal", "Post Transfer"]);
     expect(labels("Members by branch")).toEqual(["USA", "Not recorded"]);
+  });
+  it("shows no goal card until a goal is set", () => {
+    render(<Dashboard s={{ ...summary, goal: null }} canImport />);
+    expect(screen.queryByText(/member goal/)).toBeNull();
   });
   it("hides the import link without the permission and handles no import yet", () => {
     render(<Dashboard s={{ ...summary, last_import: null }} canImport={false} />);
