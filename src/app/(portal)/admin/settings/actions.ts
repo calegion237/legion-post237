@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export type SettingsState = { error?: string; message?: string } | null;
 
-export const SETTING_FIELDS = [
+const SETTING_FIELDS = [
   "post_name", "post_number", "street", "mailing_address", "city", "state", "zip",
   "phone", "email", "meeting_info", "notes", "membership_goal",
 ] as const;
