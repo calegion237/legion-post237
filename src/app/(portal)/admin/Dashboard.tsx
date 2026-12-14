@@ -147,7 +147,6 @@ export function Dashboard({ s, canImport }: { s: Summary; canImport: boolean }) 
           .map((x) => (
             <Stat key={x.label} value={x.n} label={x.label} />
           ))}
-        <Stat value={s.archived} label="Archived" />
         <Stat value={s.accounts} label="With portal accounts" />
       </div>
 
@@ -155,7 +154,6 @@ export function Dashboard({ s, canImport }: { s: Summary; canImport: boolean }) 
         <Stat value={s.expiring} label={`Active, paid through ${s.year} or earlier`} tone={s.expiring ? "warn" : undefined} />
         <Stat value={s.no_email} label="Active, no email (cannot sign in)" tone={s.no_email ? "warn" : undefined} />
         <Stat value={s.undeliverable} label="Active, mail undeliverable" tone={s.undeliverable ? "warn" : undefined} />
-        <Stat value={s.shared_email} label="Active, sharing an email" />
       </div>
 
       <Legend />
