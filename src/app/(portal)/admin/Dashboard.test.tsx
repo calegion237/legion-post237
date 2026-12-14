@@ -10,13 +10,23 @@ const summary: Summary = {
     { label: "Expired", n: 22 },
   ],
   archived: 0,
-  by_type: [{ label: "1 Year Membership", n: 150 }],
-  by_branch: [
-    { label: "USA", n: 80 },
-    { label: "Unknown", n: 2 },
+  by_type: [
+    { label: "Post Transfer", status: "Active", n: 6 },
+    { label: "1 Year Membership", status: "Active", n: 150 },
+    { label: "PUFL renewal", status: "Active", n: 30 },
   ],
-  by_era: [{ label: "GW_TERRORISM", n: 26 }],
-  by_paid_through: [{ label: "2027", n: 111 }],
+  by_branch: [
+    { label: "USA", status: "Active", n: 80 },
+    { label: "Unknown", status: "Active", n: 1 },
+    { label: "", status: "Expired", n: 1 },
+  ],
+  by_era: [
+    { label: "VIETNAM", status: "Active", n: 87 },
+    { label: "GW_TERRORISM", status: "Active", n: 26 },
+    { label: "OTHER", status: "Active", n: 16 },
+    { label: "MISSING", status: "Active", n: 1 },
+  ],
+  by_paid_through: [{ label: "2027", status: "Active", n: 111 }],
   expiring: 12,
   no_email: 0,
   undeliverable: 3,
@@ -35,6 +45,14 @@ describe("Dashboard", () => {
     expect(screen.getByText("Gulf War / Terrorism")).toBeTruthy();
     expect(screen.queryByText("Doe, Jane", { exact: false })).toBeNull();
     expect(screen.getByRole("link", { name: "Import a newer roster" })).toBeTruthy();
+  });
+  it("orders and groups the charts", () => {
+    render(<Dashboard s={summary} canImport />);
+    const labels = (title: string) =>
+      Array.from(screen.getByLabelText(title).querySelectorAll("li")).map((li) => li.firstElementChild?.textContent);
+    expect(labels("Members by service era")).toEqual(["Gulf War / Terrorism", "Vietnam", "Other", "Not recorded"]);
+    expect(labels("Members by membership type")).toEqual(["1 Year Membership", "PUFL renewal", "Post Transfer"]);
+    expect(labels("Members by branch")).toEqual(["USA", "Not recorded"]);
   });
   it("hides the import link without the permission and handles no import yet", () => {
     render(<Dashboard s={{ ...summary, last_import: null }} canImport={false} />);

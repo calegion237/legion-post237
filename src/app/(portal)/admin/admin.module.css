@@ -360,15 +360,49 @@
   align-items: center;
 }
 .barTrack {
-  background: #e9e1d3;
-  border-radius: 4px;
-  height: 16px;
-  overflow: hidden;
-}
-.barFill {
   display: block;
+  height: 16px;
+}
+.barStack {
+  display: flex;
   height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  gap: 1px;
+}
+.seg {
+  display: block;
+  min-width: 2px;
+}
+.segActive {
   background: var(--color-navy);
+}
+.segExpired {
+  background: #c9962f;
+}
+.segDeceased {
+  background: #7a7f87;
+}
+.segOther {
+  background: #4a6a8a;
+}
+.legend {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
 }
 .barValue {
   text-align: right;
